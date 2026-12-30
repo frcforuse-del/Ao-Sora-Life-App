@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AoSora 2026–2027 (蒼空) — Daily Rater, Trips &amp; Goals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & EDITORIAL GLASSMORPHISM
+       ===================================================================== */
+    :root {
+      --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
+      --accent: #0284c7;
+      --accent-2: #0ea5e9;
+      --accent-rgb: 2, 132, 199;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-soft: rgba(255, 255, 255, 0.52);
+      --glass-border: rgba(15, 23, 42, 0.11);
+      --text-main: #0f172a;
+      --text-soft: #334155;
+      --text-dim: #64748b;
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      --r-xl: 24px;
+      --r-lg: 16px;
+      --r-md: 12px;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-disp: 'Outfit', system-ui, sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body.theme-dark {
+      --glass-bg: rgba(15, 23, 42, 0.64);
+      --glass-strong: rgba(15, 23, 42, 0.86);
+      --glass-soft: rgba(30, 41, 59, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-dim: #94a3b8;
+      --shadow: 0 22px 52px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    body.theme-neon {
+      --glass-bg: rgba(9, 13, 28, 0.74);
+      --glass-strong: rgba(9, 13, 28, 0.90);
+      --glass-soft: rgba(18, 25, 48, 0.68);
+      --glass-border: rgba(var(--accent-rgb), 0.42);
+      --text-main: #f8fafc;
+      --text-soft: #dbeafe;
+      --text-dim: #94a3b8;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(var(--accent-rgb), 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; overflow-x: hidden; font-family: var(--font-sans); color: var(--text-main); }
+
+    #bgBackdrop {
+      position: fixed; inset: 0; z-index: -2;
+      background: var(--bg-grad);
+      transition: background 0.6s ease;
+      overflow: hidden;
+    }
+
+    /* Special animated golden sunburst halos for June 2027, June-July 2026 Trip, & Dec 2026 Grand Goal */
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    body.june-2027-special #bgBackdrop::before,
+    body.brilliant-2026-trip #bgBackdrop::before,
+    body.grand-2026-mode #bgBackdrop::before {
+      content: ''; position: absolute; inset: -30%; pointer-events: none;
+      animation: spinSlow 56s linear infinite;
+    }
+    body.june-2027-special #bgBackdrop::before {
+      background:
+        conic-gradient(from 0deg at 50% 35%, rgba(250,204,21,0.22) 0deg, transparent 22deg, rgba(255,255,255,0.16) 45deg, transparent 67deg, rgba(220,38,38,0.16) 90deg, transparent 112deg, rgba(250,204,21,0.22) 135deg, transparent 157deg, rgba(255,255,255,0.16) 180deg, transparent 202deg, rgba(220,38,38,0.16) 225deg, transparent 247deg, rgba(250,204,21,0.22) 270deg, transparent 292deg, rgba(255,255,255,0.16) 315deg, transparent 337deg, rgba(250,204,21,0.22) 360deg),
+        radial-gradient(circle at 50% 35%, rgba(254,240,138,0.34) 0%, transparent 50%);
+    }
+    body.brilliant-2026-trip #bgBackdrop::before {
+      background:
+        conic-gradient(from 15deg at 50% 32%, rgba(255,255,255,0.22) 0deg, transparent 30deg, rgba(250,204,21,0.22) 60deg, transparent 90deg, rgba(255,255,255,0.22) 120deg, transparent 150deg, rgba(250,204,21,0.22) 180deg, transparent 210deg, rgba(255,255,255,0.22) 240deg, transparent 270deg, rgba(250,204,21,0.22) 300deg, transparent 330deg, rgba(255,255,255,0.22) 360deg);
+    }
+    body.grand-2026-mode #bgBackdrop::before {
+      background:
+        conic-gradient(from 0deg at 50% 34%, rgba(250,204,21,0.24) 0deg, transparent 28deg, rgba(255,255,255,0.15) 60deg, transparent 88deg, rgba(167,139,250,0.18) 120deg, transparent 148deg, rgba(250,204,21,0.24) 180deg, transparent 208deg, rgba(56,189,248,0.18) 240deg, transparent 268deg, rgba(250,204,21,0.24) 300deg, transparent 328deg, rgba(250,204,21,0.24) 360deg),
+        radial-gradient(circle at 50% 32%, rgba(253,224,71,0.28) 0%, transparent 52%);
+    }
+
+    #fxCanvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; width: 100%; height: 100%; }
+
+    .app-shell { max-width: 1180px; margin: 0 auto; padding: 14px 16px 64px; position: relative; z-index: 1; }
+    .font-disp { font-family: var(--font-disp); }
+    .font-serif { font-family: var(--font-serif); }
+    .mono { font-family: var(--font-mono); }
+    .soft { color: var(--text-soft); }
+    .dim { color: var(--text-dim); }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow);
+      transition: border-color 0.25s ease, transform 0.25s var(--spring);
+    }
+
+    /* Buttons & Inputs */
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      background: var(--glass-soft); border: 1px solid var(--glass-border); color: var(--text-main);
+      transition: all 0.2s var(--spring);
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.18); }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff; border-color: transparent;
+      box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.30);
+    }
+    .btn-accent:hover { color: #ffffff; filter: brightness(1.06); }
+    .btn-jpph {
+      background: linear-gradient(135deg, #dc2626 0%, #f59e0b 55%, #b91c1c 100%);
+      color: #ffffff; border: 1px solid rgba(254, 240, 138, 0.75);
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.32);
+    }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.40); color: #ef4444; }
+    .btn-yt {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+      background: linear-gradient(135deg, #dc2626, #ef4444); color: #ffffff; text-decoration: none;
+      font-size: 0.76rem; font-weight: 800; box-shadow: 0 6px 18px rgba(220, 38, 38, 0.32);
+      transition: transform 0.2s var(--spring);
+    }
+    .btn-yt:hover { transform: translateY(-1px) scale(1.02); }
+
+    .inp, .ta, .sel {
+      width: 100%; padding: 9px 12px; border-radius: var(--r-md);
+      background: var(--glass-soft); border: 1px solid var(--glass-border);
+      color: var(--text-main); font-family: inherit; font-size: 0.84rem; outline: none;
+    }
+    .inp:focus, .ta:focus, .sel:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15); }
+    .ta { resize: vertical; min-height: 78px; line-height: 1.5; }
+    body.theme-dark .sel option, body.theme-neon .sel option { background: #0f172a; color: #f8fafc; }
+
+    /* Header & Nav */
+    .topbar {
+      padding: 12px 18px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700;
+      box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.32);
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .nav-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .nav-pill {
+      padding: 9px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-soft);
+      backdrop-filter: blur(12px); transition: all 0.2s var(--spring);
+    }
+    .nav-pill:hover { color: var(--text-main); border-color: var(--accent); }
+    .nav-pill.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; border-color: transparent; box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.32);
+    }
+
+    #demoBanner {
+      display: none; padding: 10px 16px; margin-bottom: 14px; border-radius: var(--r-lg);
+      background: rgba(245, 158, 11, 0.20); border: 1.5px solid rgba(245, 158, 11, 0.65);
+      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 700;
+    }
+    #demoBanner.show { display: flex; }
+
+    .view { display: none; animation: fadeIn 0.28s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .sub-tab {
+      padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      background: var(--glass-soft); border: 1px solid var(--glass-border); color: var(--text-soft);
+    }
+    .sub-tab.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+    /* Month Pills */
+    .month-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .month-pills { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
+    .m-pill {
+      padding: 6px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: var(--glass-soft); border: 1px solid var(--glass-border); color: var(--text-soft);
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s var(--spring);
+    }
+    .m-pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .m-pill.active { background: var(--accent); color: #fff; border-color: transparent; transform: translateY(-1px); }
+
+    /* Hero Banner */
+    .hero-card {
+      padding: 20px 22px; margin-bottom: 14px; position: relative; overflow: hidden;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .jp-ribbon {
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, #dc2626 0%, #ffffff 28%, #facc15 50%, #1d4ed8 72%, #dc2626 100%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      background: rgba(var(--accent-rgb), 0.16); color: var(--accent); border: 1px solid rgba(var(--accent-rgb), 0.35);
+      margin-bottom: 8px;
+    }
+    .hero-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .radial-wrap { position: relative; width: 92px; height: 92px; flex-shrink: 0; }
+    .radial-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .radial-val { font-family: var(--font-disp); font-size: 1.35rem; font-weight: 800; line-height: 1; }
+    .radial-lbl { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; color: var(--text-dim); margin-top: 2px; }
+
+    /* 2027 Interactive Monthly Studio Deck */
+    .studio-deck { padding: 14px 18px; margin-bottom: 14px; }
+    .studio-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; margin-top: 12px; }
+    @media (max-width: 820px) { .studio-grid { grid-template-columns: 1fr; } }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: var(--glass-soft); border: 1px solid var(--glass-border); color: var(--text-soft);
+    }
+    .filter-pill.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+    /* Calendar Grid (7 days + Wk Avg column) */
+    .cal-wrap { padding: 16px; overflow-x: auto; }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) 62px;
+      gap: 7px; min-width: 620px;
+    }
+    .cal-dow {
+      text-align: center; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-dim); padding-bottom: 4px;
+    }
+    .day-cell {
+      min-height: 82px; padding: 7px 8px; border-radius: 14px; position: relative;
+      background: var(--glass-soft); border: 1px solid var(--glass-border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      text-align: left; transition: all 0.2s var(--spring);
+    }
+    .day-cell:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.18); }
+    .day-cell.empty { background: transparent; border: none; pointer-events: none; }
+    .day-cell.dimmed { opacity: 0.26; transform: scale(0.97); }
+    .day-cell.trip-day { border: 1.5px solid #facc15; box-shadow: 0 0 14px rgba(250, 204, 21, 0.25); }
+    .day-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .day-num { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--text-soft); }
+    .trip-tag {
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 800;
+      padding: 1px 5px; border-radius: 6px;
+      background: linear-gradient(135deg, #dc2626, #f59e0b); color: #fff;
+    }
+    .day-rating {
+      align-self: center; font-family: var(--font-disp); font-size: 1.28rem; font-weight: 800;
+      padding: 2px 9px; border-radius: 10px; line-height: 1.15;
+    }
+    .day-icons { display: flex; gap: 3px; font-size: 0.72rem; align-items: center; min-height: 16px; }
+    .wk-avg {
+      border-radius: 14px; background: rgba(var(--accent-rgb), 0.10); border: 1px dashed rgba(var(--accent-rgb), 0.35);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; color: var(--accent);
+    }
+
+    /* Quick-Paint Bar (2026) */
+    .brush-bar {
+      padding: 12px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    }
+    .brush-btn {
+      padding: 5px 10px; border-radius: 10px; font-size: 0.74rem; font-weight: 800;
+      background: var(--glass-soft); border: 1px solid var(--glass-border); color: var(--text-main);
+    }
+    .brush-btn.active { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.30); }
+
+    /* Trip Hub & Route */
+    .trip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .trip-day-card {
+      padding: 12px; border-radius: var(--r-lg); background: var(--glass-soft);
+      border: 1px solid var(--glass-border); text-align: left; transition: all 0.2s var(--spring);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .trip-day-card:hover { transform: translateY(-2px); border-color: #facc15; }
+    .route-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .route-stop { padding: 13px; border-radius: var(--r-lg); background: var(--glass-soft); border: 1px solid var(--glass-border); }
+
+    /* Goals Sanctuary & Grand 2026 Monument */
+    .goals-hero { padding: 20px 22px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .goal-add-bar { display: grid; grid-template-columns: 1.8fr 0.85fr 0.85fr auto; gap: 8px; }
+    @media (max-width: 780px) {
+      .goal-add-bar { grid-template-columns: 1fr 1fr; }
+      .goal-add-bar .span2 { grid-column: span 2; }
+    }
+    .goal-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: var(--r-lg); background: var(--glass-soft);
+      border: 1px solid var(--glass-border); margin-bottom: 8px; transition: all 0.2s var(--spring);
+    }
+    .goal-row.done { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.42); }
+    .goal-row.done .g-txt { text-decoration: line-through; opacity: 0.65; }
+    .g-chk {
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--accent);
+      background: var(--glass-bg); display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.85rem; color: transparent; flex-shrink: 0;
+    }
+    .goal-row.done .g-chk, .g-chk.done { background: linear-gradient(135deg, #10b981, #34d399); border-color: transparent; color: #fff; }
+    .goals-month-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .goals-month-card { padding: 13px; border-radius: var(--r-lg); background: var(--glass-soft); border: 1px solid var(--glass-border); }
+
+    .grand-monument {
+      position: relative; overflow: hidden; padding: 40px 24px 32px; text-align: center;
+      border-radius: 28px; border: 2px solid rgba(250, 204, 21, 0.88);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(253, 224, 71, 0.25) 0%, transparent 56%),
+        radial-gradient(circle at 18% 85%, rgba(167, 139, 250, 0.20) 0%, transparent 48%),
+        radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.20) 0%, transparent 48%),
+        var(--glass-strong);
+      box-shadow: 0 28px 64px rgba(2, 6, 23, 0.42), 0 0 50px rgba(250, 204, 21, 0.26);
+    }
+    .grand-title {
+      font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 4.3rem); font-weight: 700;
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 36%, #ffffff 55%, #f59e0b 90%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 6px 20px rgba(250, 204, 21, 0.42)); margin: 10px 0 6px;
+    }
+    body:not(.theme-dark):not(.theme-neon) .grand-title {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 45%, #eab308 80%, #92400e 100%);
+      -webkit-background-clip: text; background-clip: text;
+    }
+    .grand-seal {
+      width: 112px; height: 112px; border-radius: 50%; margin: 20px auto 14px;
+      display: flex; align-items: center; justify-content: center;
+      border: 3px solid rgba(250, 204, 21, 0.90); background: rgba(250, 204, 21, 0.14);
+      transition: all 0.3s var(--spring);
+    }
+    .grand-seal:hover { transform: scale(1.08) rotate(-2deg); }
+    .grand-seal.achieved {
+      background: radial-gradient(circle at 30% 25%, #fef08a 0%, #f59e0b 48%, #10b981 100%);
+      box-shadow: 0 0 0 8px rgba(250, 204, 21, 0.20), 0 0 48px rgba(250, 204, 21, 0.60);
+    }
+    .arc-row { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin: 20px auto 18px; }
+    .arc-step { padding: 7px 13px; border-radius: 12px; background: var(--glass-soft); border: 1px solid var(--glass-border); font-size: 0.77rem; font-weight: 700; }
+    .arc-step.hi { border-color: rgba(250, 204, 21, 0.88); background: rgba(250, 204, 21, 0.18); }
+
+    /* Math & Stats Lab */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-box { padding: 14px; border-radius: var(--r-lg); background: var(--glass-soft); border: 1px solid var(--glass-border); }
+    .kpi-val { font-family: var(--font-disp); font-size: 1.55rem; font-weight: 800; color: var(--accent); }
+    .kpi-lbl { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+    .math-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .tbl th, .tbl td { padding: 8px 9px; border-bottom: 1px solid var(--glass-border); text-align: left; }
+    .tbl th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
+    .bar-track { width: 100%; height: 9px; border-radius: 999px; background: var(--glass-border); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.4s ease; }
+
+    /* Year in Pixels */
+    .px-wrap { overflow-x: auto; padding: 16px; }
+    .px-grid { display: grid; grid-template-columns: 36px repeat(12, minmax(22px, 1fr)); gap: 4px; min-width: 440px; }
+    .px-cell {
+      height: 22px; border-radius: 6px; border: 1px solid var(--glass-border); background: var(--glass-soft);
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; transition: transform 0.15s ease;
+    }
+    .px-cell:hover { transform: scale(1.22); z-index: 2; border-color: var(--accent); }
+    .px-cell.inv { opacity: 0; pointer-events: none; }
+
+    /* Soundtrack & Vault */
+    .st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .st-card { padding: 14px; border-radius: var(--r-lg); background: var(--glass-soft); border: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 8px; }
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: var(--r-md); background: var(--glass-soft);
+      border: 1px solid var(--glass-border); margin-bottom: 7px; font-size: 0.84rem;
+    }
+    .chip {
+      padding: 5px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: var(--glass-soft); border: 1px solid var(--glass-border); color: var(--text-soft);
+    }
+    .chip.selected { background: rgba(var(--accent-rgb), 0.20); border-color: var(--accent); color: var(--accent); }
+
+    /* Modals & Toast */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 50; background: rgba(2, 6, 23, 0.56);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+      padding: 20px 22px; background: var(--glass-strong); border: 1px solid var(--glass-border);
+      border-radius: var(--r-xl); box-shadow: 0 28px 64px rgba(2, 6, 23, 0.52);
+    }
+    .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+    .num-btn {
+      padding: 9px 0; border-radius: 11px; font-family: var(--font-disp); font-size: 0.95rem; font-weight: 800;
+      background: var(--glass-soft); border: 1px solid var(--glass-border); color: var(--text-main);
+    }
+    .num-btn.active { background: var(--accent); color: #fff; border-color: transparent; transform: scale(1.04); }
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+      z-index: 90; padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      background: var(--glass-strong); border: 1px solid var(--accent); color: var(--text-main);
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35); transition: transform 0.3s var(--spring); pointer-events: none;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="bgBackdrop"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="card topbar">
+      <div class="brand">
+        <div class="brand-mark">蒼</div>
+        <div>
+          <div class="font-disp" style="font-size:1.12rem; font-weight:800; line-height:1.1;">AoSora 2026–2027</div>
+          <div class="dim" style="font-size:0.72rem; font-weight:600;">蒼空 • Daily Rater, JP×PH Trips &amp; High School Goals</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="btnMode" data-action="cycleMode">✨ Vibrant</button>
+        <button class="btn" id="btnFx" data-action="toggleFx">✨ FX: ON</button>
+        <button class="btn" id="btnDemo" data-action="toggleDemo">🧪 Demo Data</button>
+        <button class="btn" data-action="exportJson">⬇ Export</button>
+        <button class="btn" data-action="importJson">⬆ Import</button>
+        <input id="importFile" type="file" accept=".json" style="display:none;" />
+      </div>
+    </header>
+
+    <!-- DEMO PREVIEW BANNER -->
+    <div id="demoBanner">
+      <span>🧪 <strong>Demo Preview Active</strong> — Showing sample ratings &amp; songs so you can test all Math &amp; Song Stats. Your real data is safely untouched!</span>
+      <button class="btn btn-accent" data-action="toggleDemo" style="padding:5px 12px; font-size:0.74rem;">Exit Demo Mode</button>
+    </div>
+
+    <!-- MAIN NAVIGATION (2027 FIRST, 2026 ARCHIVE LAST) -->
+    <nav class="nav-bar" id="mainNav">
+      <button class="nav-pill active" data-action="nav" data-tab="cal2027">📅 2027 Calendar</button>
+      <button class="nav-pill" data-action="nav" data-tab="trip">🇯🇵🇵🇭 JP × PH Trip</button>
+      <button class="nav-pill" data-action="nav" data-tab="goals">🏆 Goals</button>
+      <button class="nav-pill" data-action="nav" data-tab="math">📐 Math &amp; Stats</button>
+      <button class="nav-pill" data-action="nav" data-tab="pixels">✨ Year in Pixels</button>
+      <button class="nav-pill" data-action="nav" data-tab="arch2026">📖 2026 Archive</button>
+    </nav>
+
+    <!-- TAB 1: 2027 CALENDAR -->
+    <section id="view-cal2027" class="view active">
+      <div class="month-bar">
+        <button class="btn" data-action="stepMonth" data-year="2027" data-dir="-1">←</button>
+        <div class="month-pills" id="pills2027"></div>
+        <button class="btn" data-action="stepMonth" data-year="2027" data-dir="1">→</button>
+        <button class="btn btn-jpph" data-action="jumpJune2027">🇯🇵🇵🇭 June 2027</button>
+      </div>
+      <div class="card hero-card" id="hero2027"></div>
+      <div class="card studio-deck" id="deck2027"></div>
+      <div class="card cal-wrap" id="grid2027"></div>
+    </section>
+
+    <!-- TAB 2: JP x PH TRIP HUB (2027 & 2026) -->
+    <section id="view-trip" class="view">
+      <div class="sub-tabs">
+        <button class="sub-tab active" id="tripBtn2027" data-action="setTripYear" data-year="2027">✈️ 2027 Trip (Jun 5–27)</button>
+        <button class="sub-tab" id="tripBtn2026" data-action="setTripYear" data-year="2026">📖 2026 Trip (Jun 13–Jul 4)</button>
+      </div>
+      <div class="card hero-card" id="tripHero"></div>
+      <div class="card" style="padding:18px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 class="font-disp" style="font-size:1.05rem; font-weight:800;">🗺️ Route Timeline</h3>
+          <span class="dim" style="font-size:0.75rem;">Click any stop to customize your itinerary</span>
+        </div>
+        <div class="route-row" id="tripRoute"></div>
+      </div>
+      <div class="card" style="padding:18px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h3 class="font-disp" style="font-size:1.05rem; font-weight:800;" id="tripDaysTitle">📅 Synced Day-by-Day Trip Log</h3>
+          <span class="soft" style="font-size:0.76rem;">Ratings save straight to your calendar</span>
+        </div>
+        <div class="trip-grid" id="tripDaysGrid"></div>
+      </div>
+      <div class="card" style="padding:18px;">
+        <h3 class="font-disp" style="font-size:1.05rem; font-weight:800; margin-bottom:10px;">🎒 Family &amp; Trip Bucket List</h3>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input id="bucketInput" class="inp" placeholder="Add a trip memory, food spot, or family goal..." />
+          <button class="btn btn-accent" data-action="addBucket">+ Add</button>
+        </div>
+        <div id="bucketList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GOALS SANCTUARY (2027 HIGH SCHOOL + GRAND 2026) -->
+    <section id="view-goals" class="view">
+      <div class="sub-tabs">
+        <button class="sub-tab active" id="goalsSub2027" data-action="setGoalsSub" data-sub="2027">🎯 2027 High School &amp; Year Goals</button>
+        <button class="sub-tab" id="goalsSub2026" data-action="setGoalsSub" data-sub="2026">👑 2026 Grand Goal — TO BE HAPPY</button>
+      </div>
+      <div id="goalsPanel-2027">
+        <div class="card goals-hero" id="goals2027Hero"></div>
+        <div class="card" style="padding:18px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 class="font-disp" style="font-size:1.02rem; font-weight:800;">➕ Add a High School / 2027 Goal</h3>
+            <button class="btn btn-accent" data-action="openBulkGoals" style="padding:6px 12px; font-size:0.75rem;">📋 Bulk Paste Goals</button>
+          </div>
+          <div class="goal-add-bar">
+            <input id="goalInput2027" class="inp span2" placeholder="Add a high school goal (APs, STEM, clubs, health, family, music)..." />
+            <select id="goalCatSel" class="sel">
+              <option value="hs">🎓 High School</option>
+              <option value="stem">🔬 STEM</option>
+              <option value="family">❤️ Family</option>
+              <option value="music">🎵 Music</option>
+              <option value="personal">✨ Personal</option>
+            </select>
+            <select id="goalMonthSel" class="sel">
+              <option value="year">🌟 Full Year 2027</option>
+              <option value="0">January 2027</option><option value="1">February 2027</option>
+              <option value="2">March 2027</option><option value="3">April 2027</option>
+              <option value="4">May 2027</option><option value="5">June 2027 (Trip)</option>
+              <option value="6">July 2027</option><option value="7">August 2027</option>
+              <option value="8">September 2027</option><option value="9">October 2027</option>
+              <option value="10">November 2027</option><option value="11">December 2027</option>
+            </select>
+            <button class="btn btn-accent span2" data-action="addGoal2027">+ Add Goal</button>
+          </div>
+        </div>
+        <div class="card" style="padding:18px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div class="filter-pills" id="goalsCatFilters"></div>
+            <div class="filter-pills" id="goalsScopeFilters"></div>
+          </div>
+          <div id="goals2027List"></div>
+        </div>
+        <div class="card" style="padding:18px;">
+          <h3 class="font-disp" style="font-size:1.05rem; font-weight:800; margin-bottom:10px;">🗓️ 2027 Month-by-Month Goal Board</h3>
+          <div class="goals-month-grid" id="goals2027MonthBoard"></div>
+        </div>
+      </div>
+      <div id="goalsPanel-2026" style="display:none;"></div>
+    </section>
+
+    <!-- TAB 4: MATH & STATS LAB + SONG REPETITIVENESS & 2026 CHAMPION -->
+    <section id="view-math" class="view">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div class="sub-tabs" style="margin-bottom:0;">
+          <button class="sub-tab active" id="mathBtn2027" data-action="setMathYear" data-year="2027">📐 2027 Analytics</button>
+          <button class="sub-tab" id="mathBtn2026" data-action="setMathYear" data-year="2026">📐 2026 Analytics</button>
+        </div>
+        <button class="btn" data-action="toggleDemo">🧪 Toggle Sample Math Data</button>
+      </div>
+      <div id="mathContent"></div>
+    </section>
+
+    <!-- TAB 5: YEAR IN PIXELS -->
+    <section id="view-pixels" class="view">
+      <div class="sub-tabs">
+        <button class="sub-tab active" id="pxBtn2027" data-action="setPixelsYear" data-year="2027">✨ 2027 Year in Pixels</button>
+        <button class="sub-tab" id="pxBtn2026" data-action="setPixelsYear" data-year="2026">✨ 2026 Year in Pixels</button>
+      </div>
+      <div class="kpi-grid" id="pxStats"></div>
+      <div class="card px-wrap" id="pxGridWrap"></div>
+    </section>
+
+    <!-- TAB 6: 2026 ARCHIVE (LAST TAB) -->
+    <section id="view-arch2026" class="view">
+      <div class="sub-tabs">
+        <button class="sub-tab active" id="archBtnCal" data-action="setArchSub" data-sub="cal">📅 2026 Calendar &amp; Quick-Paint</button>
+        <button class="sub-tab" id="archBtnSoundtrack" data-action="setArchSub" data-sub="soundtrack">🎵 2026 Soundtrack &amp; Winner</button>
+        <button class="sub-tab" id="archBtnVault" data-action="setArchSub" data-sub="vault">✈️ 2026 Trip Diary &amp; Vault</button>
+        <button class="sub-tab" id="archBtnGoal2026" data-action="setArchSub" data-sub="goal2026">👑 2026 Grand Goal</button>
+      </div>
+
+      <div id="archPanel-cal">
+        <div class="month-bar">
+          <button class="btn" data-action="stepMonth" data-year="2026" data-dir="-1">←</button>
+          <div class="month-pills" id="pills2026"></div>
+          <button class="btn" data-action="stepMonth" data-year="2026" data-dir="1">→</button>
+        </div>
+        <div class="card hero-card" id="hero2026"></div>
+        <div class="card brush-bar" id="brushBar2026"></div>
+        <div class="card cal-wrap" id="grid2026"></div>
+      </div>
+
+      <div id="archPanel-soundtrack" style="display:none;">
+        <div class="card" style="padding:18px; margin-bottom:14px;" id="stChampBanner"></div>
+        <div class="st-grid" id="stGrid"></div>
+      </div>
+
+      <div id="archPanel-vault" style="display:none;">
+        <div class="card" style="padding:18px; margin-bottom:14px;">
+          <h3 class="font-disp" style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">✈️ 2026 Japan &amp; Philippines Trip Diary (June 13 – July 4)</h3>
+          <p class="soft" style="font-size:0.8rem; margin-bottom:10px;">Auto-saves as you type so every detail from Tokyo, Osaka, Manila, Boracay &amp; family stays locked in.</p>
+          <textarea id="vaultDiaryTa" class="ta" style="min-height:130px;" placeholder="Write your 2026 trip diary here..."></textarea>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-top:12px;">
+            <div><label class="dim" style="font-size:0.74rem; font-weight:700;">🗼 Tokyo</label><textarea class="ta" data-city="tokyo" placeholder="Best Tokyo moments..."></textarea></div>
+            <div><label class="dim" style="font-size:0.74rem; font-weight:700;">🏯 Osaka</label><textarea class="ta" data-city="osaka" placeholder="Food, Dotonbori, family..."></textarea></div>
+            <div><label class="dim" style="font-size:0.74rem; font-weight:700;">🇵🇭 Manila &amp; Family</label><textarea class="ta" data-city="manila" placeholder="Family reunions..."></textarea></div>
+            <div><label class="dim" style="font-size:0.74rem; font-weight:700;">🏝️ Boracay</label><textarea class="ta" data-city="boracay" placeholder="White beach &amp; sunsets..."></textarea></div>
+          </div>
+        </div>
+        <div class="card" style="padding:18px;">
+          <h3 class="font-disp" style="font-size:1.05rem; font-weight:800; margin-bottom:10px;">✨ 2026 Core Highlights</h3>
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <input id="hlInput" class="inp" placeholder="Add a core memory from 2026..." />
+            <button class="btn btn-accent" data-action="addHighlight">+ Add</button>
+          </div>
+          <div id="hlList"></div>
+        </div>
+      </div>
+
+      <div id="archPanel-goal2026" style="display:none;"></div>
+    </section>
+  </div>
+
+  <!-- DAY RATER MODAL -->
+  <div class="modal-bg" id="dayModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;">
+        <div>
+          <div class="dim mono" id="mDateSub" style="font-size:0.74rem; font-weight:700;"></div>
+          <h3 class="font-serif" id="mDateTitle" style="font-size:1.4rem; font-weight:700;"></h3>
+        </div>
+        <button class="btn" data-action="closeDayModal">✕</button>
+      </div>
+
+      <!-- 2026 Special Status Options -->
+      <div id="m2026StatusRow" style="display:none; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <button class="btn" id="mBtnNormal" data-action="setModalStatus" data-st="normal">☀️ Normal Day</button>
+        <button class="btn" id="mBtnHazy" data-action="setModalStatus" data-st="hazy">☁️ Do Not Fully Remember</button>
+      </div>
+
+      <!-- Rating Display & 0.5-Step Slider -->
+      <div style="padding:12px 14px; border-radius:16px; background:var(--glass-soft); border:1px solid var(--glass-border); margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="soft" style="font-size:0.78rem; font-weight:700;">Day Rating (1.0 – 10.0)</span>
+          <span id="mRatingBadge" class="font-disp" style="font-size:1.35rem; font-weight:800; color:var(--accent);">Unrated</span>
+        </div>
+        <input id="mSlider" type="range" min="1" max="10" step="0.5" value="8" style="width:100%; accent-color:var(--accent); cursor:pointer;" />
+        <div class="num-grid" id="mNumGrid"></div>
+      </div>
+
+      <!-- Moods -->
+      <div style="margin-bottom:10px;">
+        <div class="dim" style="font-size:0.72rem; font-weight:800; margin-bottom:5px;">MOOD</div>
+        <div style="display:flex; flex-wrap:wrap; gap:5px;" id="mMoodChips"></div>
+      </div>
+
+      <!-- Sub-metrics (Family / STEM / Energy) -->
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px;">
+        <div><div class="dim" style="font-size:0.72rem; font-weight:700;">❤️ Family: <span id="lblFam">0</span></div><input id="mFacFam" type="range" min="0" max="5" step="1" value="0" style="width:100%; accent-color:#f43f5e;" /></div>
+        <div><div class="dim" style="font-size:0.72rem; font-weight:700;">🔬 STEM: <span id="lblStem">0</span></div><input id="mFacStem" type="range" min="0" max="5" step="1" value="0" style="width:100%; accent-color:#10b981;" /></div>
+        <div><div class="dim" style="font-size:0.72rem; font-weight:700;">⚡ Energy: <span id="lblEgy">0</span></div><input id="mFacEgy" type="range" min="0" max="5" step="1" value="0" style="width:100%; accent-color:#f59e0b;" /></div>
+      </div>
+
+      <!-- Song of the Day -->
+      <div style="margin-bottom:10px;">
+        <div class="dim" style="font-size:0.72rem; font-weight:800; margin-bottom:4px;">🎵 SONG OF THE DAY</div>
+        <input id="mSongInp" class="inp" placeholder="e.g. Que Sera Sera (on Harmony), Lilac, Sunny..." />
+        <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;" id="mQuickSongs"></div>
+      </div>
+
+      <!-- Family Moment & Note -->
+      <div style="margin-bottom:10px;">
+        <div class="dim" style="font-size:0.72rem; font-weight:800; margin-bottom:4px;">❤️ FAMILY MOMENT</div>
+        <input id="mFamInp" class="inp" placeholder="One warm family moment today..." />
+      </div>
+      <div style="margin-bottom:14px;">
+        <div class="dim" style="font-size:0.72rem; font-weight:800; margin-bottom:4px;">📝 MEMORY NOTE</div>
+        <textarea id="mNoteInp" class="ta" placeholder="What made this day stand out?"></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:8px;">
+        <button class="btn btn-danger" data-action="clearDayModal">🗑 Clear</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" data-action="closeDayModal">Cancel</button>
+          <button class="btn btn-accent" data-action="saveDayModal">Save Day ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SMALL UTILITY MODAL (Edit Anthem / Route / Goal / Bulk Paste) -->
+  <div class="modal-bg" id="smallModal">
+    <div class="modal-box" style="max-width:450px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 class="font-disp" id="smTitle" style="font-size:1.08rem; font-weight:800;">Edit</h3>
+        <button class="btn" data-action="closeSmallModal">✕</button>
+      </div>
+      <div id="smBody" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" data-action="closeSmallModal">Cancel</button>
+        <button class="btn btn-accent" data-action="saveSmallModal">Save ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORE_KEY = 'aosora_2026_2027_v6_clean';
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const M_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+      // =====================================================================
+      // 2027 COLOR WORLDS (12 Distinct Themes — Zero Orange, Purple ONLY Oct,
+      // June 2027 = Pure Japan Crimson + Philippine Sun Gold + Pearl White!)
+      // =====================================================================
+      const THEMES_2027 = [
+        { name:'Glacial Sky Blue', sub:'Crisp winter horizon & fresh STEM focus', anthem:'Lilac (ライラック) — Mrs. GREEN APPLE (Prediction)', dark:false,
+          bg:'linear-gradient(135deg,#e0f2fe 0%,#bae6fd 48%,#38bdf8 100%)', neonBg:'linear-gradient(135deg,#041022 0%,#082f49 55%,#0c4a6e 100%)',
+          accent:'#0284c7', accent2:'#38bdf8', rgb:'2,132,199', fx:'stars', cols:['#0284c7','#38bdf8','#ffffff'],
+          toy:'✨ Starlight Pulse', mantra:'Start 2027 clear-headed, curious, and steady.',
+          quests:['Log every day of January 2027','Pick a STEM goal for the semester','Share a family dinner laugh'],
+          sparks:['What tiny habit made today smoother?','Write down one equation or fact that amazed you today.'] },
+        { name:'Sakura Rose Pink', sub:'Warm bloom energy & gentle momentum', anthem:'Spring Thief (春泥棒) — Yorushika', dark:false,
+          bg:'linear-gradient(135deg,#ffe4e6 0%,#fbcfe8 50%,#f472b6 100%)', neonBg:'linear-gradient(135deg,#1d0615 0%,#4c0519 55%,#831843 100%)',
+          accent:'#db2777', accent2:'#f43f5e', rgb:'219,39,119', fx:'petals', cols:['#f472b6','#fb7185','#ffffff'],
+          toy:'🌸 Sakura Gust', mantra:'Appreciate small wins and the people who care.',
+          quests:['Thank a family member out of the blue','Stay consistent on schoolwork','Save a favorite February song'],
+          sparks:['Who made you smile today?','Capture one moment you never want to forget.'] },
+        { name:'Mint Seafoam', sub:'Fresh spring air & clean logic', anthem:'Sunny (晴る) — Yorushika', dark:false,
+          bg:'linear-gradient(135deg,#d1fae5 0%,#99f6e4 52%,#2dd4bf 100%)', neonBg:'linear-gradient(135deg,#021d1a 0%,#064e3b 55%,#115e59 100%)',
+          accent:'#0d9488', accent2:'#10b981', rgb:'13,148,136', fx:'bokeh', cols:['#14b8a6','#34d399','#ffffff'],
+          toy:'🍃 Breeze Ripple', mantra:'Keep growing quietly every single week.',
+          quests:['Organize study notes for spring','Spend an hour on a hobby','Keep your daily rating streak alive'],
+          sparks:['What felt easier this week than last year?','Name one STEM concept you mastered.'] },
+        { name:'Lemon Sunbeam', sub:'Radiant daylight & bright optimism', anthem:'Ao to Natsu — Mrs. GREEN APPLE', dark:false,
+          bg:'linear-gradient(135deg,#fef9c3 0%,#fef08a 52%,#a3e635 100%)', neonBg:'linear-gradient(135deg,#161b04 0%,#365314 55%,#4d7c0f 100%)',
+          accent:'#65a30d', accent2:'#eab308', rgb:'101,163,13', fx:'sunbeams', cols:['#facc15','#84cc16','#ffffff'],
+          toy:'☀️ Sunburst Flash', mantra:'Bring bright energy into every room.',
+          quests:['Finish April school milestones strong','Plan Kyoto/Osaka spots for June','Get outside in the sun'],
+          sparks:['What gave you the biggest boost of energy today?','Write one thing you are hyped for in June!'] },
+        { name:'Green Apple Meadow', sub:'Mrs. GREEN APPLE concert euphoria', anthem:'Magic — Mrs. GREEN APPLE', dark:false,
+          bg:'linear-gradient(135deg,#dcfce7 0%,#86efac 48%,#10b981 100%)', neonBg:'linear-gradient(135deg,#021a0e 0%,#064e3b 55%,#047857 100%)',
+          accent:'#059669', accent2:'#22c55e', rgb:'5,150,105', fx:'bokeh', cols:['#22c55e','#4ade80','#fef08a'],
+          toy:'🍏 Encore Confetti', mantra:'Almost summer—finish strong and pack with joy!',
+          quests:['Crush final exams / projects','Finalize June 5–27 packing list','Listen to a full Mrs. GREEN APPLE set'],
+          sparks:['What are you proudest of from this school year?','List 3 snacks you want to try in Japan & PH.'] },
+        { name:'Que Sera Sera! JP × PH Festival', sub:'June 5–27 • Kyoto/Osaka, Tokyo, Manila & Boracay', anthem:'Que Sera Sera (ケセラセラ) — Mrs. GREEN APPLE (Locked In ✨)', dark:false,
+          bg:'linear-gradient(135deg,#fffbeb 0%,#fef08a 34%,#fca5a5 72%,#dc2626 100%)', neonBg:'linear-gradient(135deg,#26050a 0%,#7f1d1d 52%,#92400e 100%)',
+          accent:'#dc2626', accent2:'#eab308', rgb:'220,38,38', fx:'jpph', cols:['#dc2626','#facc15','#ffffff','#f59e0b'],
+          toy:'🎆 Matsuri Fireworks', mantra:'Que Sera Sera — soak in every second with family in Japan & the Philippines!',
+          quests:['Log all 23 days of the June 5–27 trip','Take a favorite photo in Kyoto & Manila','Write a family highlight every trip night'],
+          sparks:['What was the best meal you ate today?','Capture a tiny sensory detail (sound, smell, view) from today!'] },
+        { name:'Electric Cobalt Blue', sub:'Deep summer sky & ocean horizon', anthem:'Ao to Natsu — Mrs. GREEN APPLE', dark:true,
+          bg:'linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#3b82f6 100%)', neonBg:'linear-gradient(135deg,#050b24 0%,#172554 55%,#1d4ed8 100%)',
+          accent:'#60a5fa', accent2:'#38bdf8', rgb:'96,165,250', fx:'stars', cols:['#60a5fa','#93c5fd','#ffffff'],
+          toy:'🌊 Cobalt Wave', mantra:'Reflect on June and enjoy a bright summer rhythm.',
+          quests:['Re-read your June trip journal','Build a fun summer coding/STEM project','Spend quality time at home'],
+          sparks:['Which June memory still makes you laugh?','What skill do you want to level up this summer?'] },
+        { name:'Midnight Starlight & Teal', sub:'Perseid meteors & late-night Yorushika', anthem:'Hitchcock / Say it. — Yorushika', dark:true,
+          bg:'linear-gradient(135deg,#020617 0%,#0f172a 50%,#115e59 100%)', neonBg:'linear-gradient(135deg,#020617 0%,#042f2e 55%,#0f766e 100%)',
+          accent:'#2dd4bf', accent2:'#38bdf8', rgb:'45,212,191', fx:'meteors', cols:['#2dd4bf','#5eead4','#ffffff'],
+          toy:'🌠 Meteor Shower', mantra:'Look up at the stars and recharge for the new term.',
+          quests:['Stargaze or watch a night sky','Prep smoothly for the new school year','Keep healthy sleep & mood balance'],
+          sparks:['What song fits tonight’s exact vibe?','What are you most excited for this fall?'] },
+        { name:'Berry Coral Crimson', sub:'Bold autumn energy & crisp focus', anthem:'Soranji — Mrs. GREEN APPLE', dark:true,
+          bg:'linear-gradient(135deg,#4c0519 0%,#9f1239 50%,#e11d48 100%)', neonBg:'linear-gradient(135deg,#1c030a 0%,#4c0519 55%,#9f1239 100%)',
+          accent:'#fb7185', accent2:'#f43f5e', rgb:'251,113,133', fx:'bokeh', cols:['#fb7185','#fda4af','#ffffff'],
+          toy:'🌹 Crimson Spark', mantra:'Build strong routines early in the semester.',
+          quests:['Start the new school year strong','Join or lead a STEM club activity','Check in on your 2027 goals'],
+          sparks:['What class surprised you in a good way today?','Note one win you earned through effort.'] },
+        { name:'Royal Amethyst Violet', sub:'The sole violet twilight of 2027', anthem:'Departure from Capital — Yorushika', dark:true,
+          bg:'linear-gradient(135deg,#1e1b4b 0%,#4c1d95 52%,#7c3aed 100%)', neonBg:'linear-gradient(135deg,#0c0721 0%,#2e1065 55%,#5b21b6 100%)',
+          accent:'#c084fc', accent2:'#a78bfa', rgb:'192,132,252', fx:'stars', cols:['#c084fc','#e879f9','#ffffff'],
+          toy:'🔮 Violet Nebula', mantra:'Stay creative, calm, and proud of your progress.',
+          quests:['Keep midterms stress-free','Do something fun for October','Protect your mental & physical health'],
+          sparks:['What made you feel genuinely calm today?','Write one thing you appreciate about yourself.'] },
+        { name:'Silver Platinum Mist', sub:'Crisp November focus & gratitude', anthem:'lulu. — Mrs. GREEN APPLE', dark:false,
+          bg:'linear-gradient(135deg,#f1f5f9 0%,#cbd5e1 52%,#94a3b8 100%)', neonBg:'linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#334155 100%)',
+          accent:'#475569', accent2:'#64748b', rgb:'71,85,105', fx:'snow', cols:['#475569','#94a3b8','#ffffff'],
+          toy:'❄️ Silver Shimmer', mantra:'Gratitude for family, health, and how far you’ve come.',
+          quests:['Write 3 things you’re grateful for','Celebrate Thanksgiving with family','Review your 2027 Math & Stats'],
+          sparks:['Who are you most grateful for this week?','Look back at January 2027—how have you grown?'] },
+        { name:'Aurora Borealis Emerald', sub:'Grand finale of the best 2027 ever', anthem:'Lilac (ライラック) — Mrs. GREEN APPLE', dark:true,
+          bg:'linear-gradient(135deg,#022c22 0%,#065f46 48%,#0284c7 100%)', neonBg:'linear-gradient(135deg,#011914 0%,#064e3b 55%,#0c4a6e 100%)',
+          accent:'#34d399', accent2:'#38bdf8', rgb:'52,211,153', fx:'aurora', cols:['#34d399','#38bdf8','#a7f3d0'],
+          toy:'🌌 Aurora Wave', mantra:'Close 2027 with pride, joy, and a full 365-day mosaic!',
+          quests:['Complete your 2027 Year in Pixels','Celebrate every checked 2027 goal','Toast to 2028 with family'],
+          sparks:['What was your #1 core memory of all 2027?','What song defined your 2027?'] }
+      ];
+
+      // =====================================================================
+      // 2026 SEPARATE SONG-THEMED COLOR WORLDS + VERIFIED YOUTUBE LINKS
+      // (STRICTLY FOR 2026! Nov = Que Sera Sera on Harmony; Jun 13-Jul 4 Trip!)
+      // =====================================================================
+      const THEMES_2026 = [
+        { name:'Crepuscular Blossom', song:'Manazashi wa Hikari (Your Gaze, Crepuscular)', artist:'Tatsuya Kitani', tag:'The Fragrant Flower Blooms with Dignity OP', yt:'https://www.youtube.com/watch?v=fvrS1KjmG-g', dark:false,
+          bg:'linear-gradient(135deg,#fce7f3 0%,#e0e7ff 52%,#93c5fd 100%)', accent:'#6366f1', accent2:'#ec4899', rgb:'99,102,241', fx:'petals', cols:['#f472b6','#818cf8','#ffffff'] },
+        { name:'Winter Clear Sky', song:'Sunny (晴る)', artist:'Yorushika', tag:'Frieren OP 2', yt:'https://www.youtube.com/watch?v=CkvWJNt77mU', dark:false,
+          bg:'linear-gradient(135deg,#e0f2fe 0%,#bae6fd 50%,#60a5fa 100%)', accent:'#2563eb', accent2:'#0ea5e9', rgb:'37,99,235', fx:'sunbeams', cols:['#38bdf8','#facc15','#ffffff'] },
+        { name:'Sunbreak Horizon', song:'Sunny (晴る)', artist:'Yorushika', tag:'2-Month Streak', yt:'https://www.youtube.com/watch?v=CkvWJNt77mU', dark:false,
+          bg:'linear-gradient(135deg,#ecfeff 0%,#a5f3fc 48%,#38bdf8 100%)', accent:'#0284c7', accent2:'#06b6d4', rgb:'2,132,199', fx:'sunbeams', cols:['#22d3ee','#fde047','#ffffff'] },
+        { name:'Cherry Wind Drift', song:'Spring Thief (春泥棒)', artist:'Yorushika', tag:'Sakura Anthem', yt:'https://www.youtube.com/watch?v=Sw1Flgub9s8', dark:false,
+          bg:'linear-gradient(135deg,#fff1f2 0%,#fecdd3 48%,#fb7185 100%)', accent:'#e11d48', accent2:'#f472b6', rgb:'225,29,72', fx:'petals', cols:['#fb7185','#fda4af','#ffffff'] },
+        { name:'Frieren Emerald Glow', song:'lulu.', artist:'Mrs. GREEN APPLE', tag:'Frieren S2 OP', yt:'https://www.youtube.com/watch?v=MjeiIal1ZR0', dark:false,
+          bg:'linear-gradient(135deg,#ecfdf5 0%,#a7f3d0 50%,#34d399 100%)', accent:'#059669', accent2:'#10b981', rgb:'5,150,105', fx:'bokeh', cols:['#34d399','#a7f3d0','#ffffff'] },
+        { name:'2026 Trip Encore • Lilac', song:'Lilac [on "Harmony" ver.]', artist:'Mrs. GREEN APPLE', tag:'JP × PH Trip: Jun 13–30 ✈️', yt:'https://www.youtube.com/watch?v=a-0M7-gTVKQ', dark:false,
+          bg:'linear-gradient(135deg,#fdf4ff 0%,#f5d0fe 32%,#fef08a 68%,#f43f5e 100%)', accent:'#c026d3', accent2:'#f59e0b', rgb:'192,38,211', fx:'jpph', cols:['#e879f9','#facc15','#fb7185','#ffffff'] },
+        { name:'2026 Trip Finale • Que Sera Sera', song:'Que Sera Sera [on "Harmony" ver.]', artist:'Mrs. GREEN APPLE', tag:'JP × PH Trip: Jul 1–4 ✈️', yt:'https://www.youtube.com/watch?v=_hlwNVrj32U', dark:false,
+          bg:'linear-gradient(135deg,#fffbeb 0%,#fde047 36%,#fb7185 72%,#0ea5e9 100%)', accent:'#dc2626', accent2:'#eab308', rgb:'220,38,38', fx:'jpph', cols:['#facc15','#f43f5e','#38bdf8','#ffffff'] },
+        { name:'Harmony Summer Magic', song:'Magic [on "Harmony" ver.]', artist:'Mrs. GREEN APPLE', tag:'on "Harmony" Live', yt:'https://www.youtube.com/watch?v=57q_BNpligw', dark:true,
+          bg:'linear-gradient(135deg,#0f172a 0%,#065f46 50%,#10b981 100%)', accent:'#34d399', accent2:'#facc15', rgb:'52,211,153', fx:'bokeh', cols:['#34d399','#facc15','#ffffff'] },
+        { name:'Golden Harmony Stage', song:'Que Sera Sera [on "Harmony" ver.]', artist:'Mrs. GREEN APPLE', tag:'2026 Champion Track 🏆', yt:'https://www.youtube.com/watch?v=_hlwNVrj32U', dark:true,
+          bg:'linear-gradient(135deg,#450a0a 0%,#9f1239 50%,#d97706 100%)', accent:'#fbbf24', accent2:'#fb7185', rgb:'251,191,36', fx:'stars', cols:['#fbbf24','#fb7185','#ffffff'] },
+        { name:'Twilight lulu.', song:'lulu.', artist:'Mrs. GREEN APPLE', tag:'2nd Crown Month', yt:'https://www.youtube.com/watch?v=MjeiIal1ZR0', dark:true,
+          bg:'linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#0d9488 100%)', accent:'#2dd4bf', accent2:'#818cf8', rgb:'45,212,191', fx:'meteors', cols:['#2dd4bf','#a5b4fc','#ffffff'] },
+        { name:'Autumn Harmony Encore', song:'Que Sera Sera [on "Harmony" ver.]', artist:'Mrs. GREEN APPLE', tag:'3rd Crown Month • 2026 Winner 🏆', yt:'https://www.youtube.com/watch?v=_hlwNVrj32U', dark:true,
+          bg:'linear-gradient(135deg,#2e1065 0%,#881337 52%,#b45309 100%)', accent:'#facc15', accent2:'#f43f5e', rgb:'250,204,21', fx:'stars', cols:['#facc15','#fb7185','#ffffff'] },
+        { name:'Grand Finale • Lilac Harmony', song:'Lilac [on "Harmony" ver.]', artist:'Mrs. GREEN APPLE', tag:'Goal Achieved: TO BE HAPPY ✓', yt:'https://www.youtube.com/watch?v=a-0M7-gTVKQ', dark:true,
+          bg:'linear-gradient(135deg,#0f172a 0%,#3b0764 46%,#0369a1 100%)', accent:'#facc15', accent2:'#c084fc', rgb:'250,204,21', fx:'aurora', cols:['#facc15','#c084fc','#38bdf8','#ffffff'] }
+      ];
+
+      const AOSORA_THEME = {
+        dark: true, bg: 'linear-gradient(135deg,#020617 0%,#0c1e3e 50%,#0369a1 100%)',
+        accent: '#38bdf8', accent2: '#60a5fa', rgb: '56,189,248', fx: 'stars', cols: ['#38bdf8','#93c5fd','#ffffff']
+      };
+
+      const MOODS = ['✨ Inspired','😄 Joyful','❤️ Grateful','🔬 STEM Flow','🎵 Music Vibe','😌 Peaceful','🔥 Hyped','😴 Tired','🌧️ Tough'];
+      const QUICK_SONGS = ['Que Sera Sera (on Harmony)','Lilac (on Harmony)','lulu.','Magic (on Harmony)','Sunny (Haru)','Spring Thief','Manazashi wa Hikari','Ao to Natsu','Soranji'];
+      const GOAL_CATS = {
+        hs: { label:'🎓 High School', color:'#38bdf8' },
+        stem: { label:'🔬 STEM', color:'#10b981' },
+        family: { label:'❤️ Family', color:'#f43f5e' },
+        music: { label:'🎵 Music', color:'#a78bfa' },
+        personal: { label:'✨ Personal', color:'#f59e0b' }
+      };
+
+      // =====================================================================
+      // STATE MANAGEMENT & SAFE PERSISTENCE
+      // =====================================================================
+      function defaultState() {
+        return {
+          mode: 'vibrant', fx: true, deckOpen: true,
+          entries: { 2026: {}, 2027: {} },
+          anthems2027: {}, monthly2027: {},
+          goals2027: [
+            { id: 101, text: 'Crush my high school & STEM classes with curiosity and pride', cat: 'hs', month: 'year', done: false },
+            { id: 102, text: 'Build a STEM / coding project I am genuinely proud of', cat: 'stem', month: 'year', done: false },
+            { id: 103, text: 'Protect my health, mood, and steady daily energy all year', cat: 'personal', month: 'year', done: false },
+            { id: 104, text: 'Make unforgettable memories with family on the June 5–27 JP × PH trip', cat: 'family', month: '5', done: false },
+            { id: 105, text: 'Rate every single day of 2027 so no moment ever blurs away', cat: 'personal', month: 'year', done: false }
+          ],
+          goal2026: { text: 'TO BE HAPPY', done: true, note: '' },
+          trip2027: {
+            stops: [
+              { id:'s1', flag:'🇯🇵', title:'Kyoto / Osaka', dates:'Jun 5 – Jun 10', note:'Shrines, Dotonbori, bamboo grove' },
+              { id:'s2', flag:'🇯🇵', title:'Tokyo', dates:'Jun 11 – Jun 15', note:'Shibuya, Akihabara, music shops' },
+              { id:'s3', flag:'🇵🇭', title:'Manila (Family)', dates:'Jun 16 – Jun 19', note:'Reuniting with family' },
+              { id:'s4', flag:'🏝️', title:'Boracay / Tentative', dates:'Jun 20 – Jun 24', note:'Click to update tentative stop!' },
+              { id:'s5', flag:'🇵🇭', title:'Manila Finale', dates:'Jun 25 – Jun 27', note:'Final family dinners & flight home' }
+            ],
+            bucket: [
+              { id: 1, text: 'Play Que Sera Sera on the Shinkansen to Kyoto', done: false },
+              { id: 2, text: 'Take a big group family photo in Manila', done: false },
+              { id: 3, text: 'Try authentic Osaka takoyaki & Japanese convenience store treats', done: false }
+            ]
+          },
+          trip2026Stops: [
+            { id:'a1', flag:'🇯🇵', title:'Tokyo', dates:'Jun 13 – Jun 18', note:'First leg of the unforgettable 2026 trip' },
+            { id:'a2', flag:'🇯🇵', title:'Osaka', dates:'Jun 19 – Jun 23', note:'Food, neon streets & laughter' },
+            { id:'a3', flag:'🇵🇭', title:'Manila (Family)', dates:'Jun 24 – Jun 27', note:'Meeting family in the Philippines' },
+            { id:'a4', flag:'🏝️', title:'Boracay', dates:'Jun 28 – Jul 1', note:'Crystal water & beach memories' },
+            { id:'a5', flag:'🇵🇭', title:'Manila Finale', dates:'Jul 2 – Jul 4', note:'Wrapping up the best trip ever' }
+          ],
+          vault2026: {
+            diary: '', cities: { tokyo:'', osaka:'', manila:'', boracay:'' },
+            highlights: ['Best year of my life at 15 — bounced back stronger than ever!','Japan & Philippines family trip (Tokyo → Osaka → Manila → Boracay → Manila)']
+          }
+        };
+      }
+
+      function hydrateState(p) {
+        const d = defaultState();
+        if (!p || typeof p !== 'object') return d;
+        return {
+          mode: p.mode || d.mode, fx: p.fx !== undefined ? !!p.fx : true, deckOpen: p.deckOpen !== undefined ? !!p.deckOpen : true,
+          entries: {
+            2026: (p.entries && p.entries[2026] && typeof p.entries[2026] === 'object') ? p.entries[2026] : {},
+            2027: (p.entries && p.entries[2027] && typeof p.entries[2027] === 'object') ? p.entries[2027] : {}
+          },
+          anthems2027: (p.anthems2027 && typeof p.anthems2027 === 'object') ? p.anthems2027 : {},
+          monthly2027: (p.monthly2027 && typeof p.monthly2027 === 'object') ? p.monthly2027 : {},
+          goals2027: Array.isArray(p.goals2027) ? p.goals2027 : d.goals2027,
+          goal2026: {
+            text: (p.goal2026 && p.goal2026.text) || d.goal2026.text,
+            done: (p.goal2026 && p.goal2026.done !== undefined) ? !!p.goal2026.done : true,
+            note: (p.goal2026 && p.goal2026.note) || ''
+          },
+          trip2027: {
+            stops: (p.trip2027 && Array.isArray(p.trip2027.stops) && p.trip2027.stops.length) ? p.trip2027.stops : d.trip2027.stops,
+            bucket: (p.trip2027 && Array.isArray(p.trip2027.bucket)) ? p.trip2027.bucket : d.trip2027.bucket
+          },
+          trip2026Stops: Array.isArray(p.trip2026Stops) && p.trip2026Stops.length ? p.trip2026Stops : d.trip2026Stops,
+          vault2026: {
+            diary: (p.vault2026 && p.vault2026.diary) || '',
+            cities: Object.assign({}, d.vault2026.cities, (p.vault2026 && p.vault2026.cities) || {}),
+            highlights: (p.vault2026 && Array.isArray(p.vault2026.highlights)) ? p.vault2026.highlights : d.vault2026.highlights
+          }
+        };
+      }
+
+      let state = (function () {
+        try { const raw = localStorage.getItem(STORE_KEY); return raw ? hydrateState(JSON.parse(raw)) : defaultState(); }
+        catch (e) { return defaultState(); }
+      })();
+      function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+      // UI View State (2027 Calendar is ALWAYS first!)
+      let activeTab = 'cal2027', m2027 = 0, m2026 = 0;
+      let tripYear = 2027, mathYear = 2027, pixelsYear = 2027, archSub = 'cal', goalsSub = '2027';
+      let goalsCatFilter = 'all', goalsScopeFilter = 'all', brush2026 = 'inspect', cal2027Filter = 'all';
+      let sparkIdx = 0, demoMode = false, demoCache = null;
+
+      // Modal Editing State
+      let edYear = 2027, edKey = '', edRating = 0, edStatus = '', edMood = '';
+      let smSaveCb = null;
+
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const pad2 = n => String(n).padStart(2, '0');
+      const dKey = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
+      const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+
+      function toast(msg) {
+        const t = $('toast'); if (!t) return;
+        t.textContent = msg; t.classList.add('show');
+        clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2400);
+      }
+
+      // Rating Colors & Tier
+      function ratingMeta(r) {
+        if (!r || r <= 0) return { bg:'transparent', fg:'var(--text-dim)', tier:'—' };
+        if (r >= 9.5) return { bg:'linear-gradient(135deg,#f59e0b,#ef4444)', fg:'#fff', tier:'S+' };
+        if (r >= 8.5) return { bg:'linear-gradient(135deg,#10b981,#06b6d4)', fg:'#fff', tier:'S' };
+        if (r >= 7.5) return { bg:'linear-gradient(135deg,#3b82f6,#6366f1)', fg:'#fff', tier:'A' };
+        if (r >= 6.0) return { bg:'linear-gradient(135deg,#8b5cf6,#ec4899)', fg:'#fff', tier:'B' };
+        if (r >= 4.0) return { bg:'linear-gradient(135deg,#f59e0b,#d97706)', fg:'#fff', tier:'C' };
+        return { bg:'linear-gradient(135deg,#64748b,#475569)', fg:'#fff', tier:'D' };
+      }
+
+      // Trip Day Detection (2027: Jun 5-27 = 23 days | 2026: Jun 13-Jul 4 = 22 days)
+      function tripDayNum(y, m, d) {
+        if (y === 2027 && m === 5 && d >= 5 && d <= 27) return d - 4;
+        if (y === 2026 && m === 5 && d >= 13 && d <= 30) return d - 12;
+        if (y === 2026 && m === 6 && d >= 1 && d <= 4) return 18 + d;
+        return 0;
+      }
+
+      // Non-destructive Demo Data Generator (for previewing Math & Song Stats immediately)
+      function getEntries(y) {
+        if (!demoMode) return state.entries[y] || {};
+        if (!demoCache) {
+          demoCache = { 2026: {}, 2027: {} };
+          let seed = 42;
+          const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+          [2026, 2027].forEach(yr => {
+            for (let m = 0; m < 12; m++) {
+              const dim = daysInMonth(yr, m);
+              const mSong = yr === 2026 ? THEMES_2026[m].song : QUICK_SONGS[m % QUICK_SONGS.length];
+              for (let d = 1; d <= dim; d++) {
+                if (rnd() > 0.72) continue;
+                const isTr = tripDayNum(yr, m, d) > 0;
+                const base = isTr ? 8.8 + rnd() * 1.2 : 6.2 + Math.sin(m / 2) * 0.8 + rnd() * 3.1;
+                const rating = Math.min(10, Math.max(3, Math.round(base * 2) / 2));
+                const fam = Math.min(5, Math.max(1, Math.round((isTr ? 4.4 : 2.6) + (rating - 7) * 0.45 + (rnd() - 0.5))));
+                const stem = Math.min(5, Math.max(1, Math.round(2.8 + (rating - 7) * 0.35 + (rnd() - 0.5))));
+                const egy = Math.min(5, Math.max(1, Math.round(2.5 + (rating - 6.5) * 0.55 + (rnd() - 0.5))));
+                const song = rnd() < 0.68 ? mSong : QUICK_SONGS[Math.floor(rnd() * QUICK_SONGS.length)];
+                demoCache[yr][dKey(yr, m, d)] = {
+                  rating, mood: MOODS[Math.floor(rnd() * 6)], fam, stem, egy, song,
+                  family: isTr ? 'Family adventure!' : '', note: isTr ? 'Trip highlight day!' : ''
+                };
+              }
+            }
+          });
+        }
+        return demoCache[y];
+      }
+
+      function getM2027Data(mIdx) {
+        if (!state.monthly2027[mIdx]) {
+          const th = THEMES_2027[mIdx];
+          state.monthly2027[mIdx] = {
+            mantra: th.mantra, target: mIdx === 5 ? 9.5 : 8.5,
+            quests: th.quests.map((t, i) => ({ id: mIdx * 100 + i + 1, text: t, done: false }))
+          };
+        }
+        return state.monthly2027[mIdx];
+      }
+
+      // =====================================================================
+      // THEME ENGINE & INTERACTIVE HTML5 CANVAS PARTICLE SYSTEM
+      // =====================================================================
+      let curFx = 'stars', curCols = ['#38bdf8','#ffffff'];
+      let parts = [], bursts = [], waves = [], mx = -999, my = -999;
+
+      function syncTheme() {
+        const isGrand26 = (activeTab === 'goals' && goalsSub === '2026') || (activeTab === 'arch2026' && archSub === 'goal2026');
+        let base;
+        if (isGrand26) base = THEMES_2026[11];
+        else if (activeTab === 'trip') base = tripYear === 2026 ? THEMES_2026[5] : THEMES_2027[5];
+        else if (activeTab === 'arch2026') base = THEMES_2026[m2026];
+        else if (activeTab === 'math') base = mathYear === 2026 ? THEMES_2026[m2026] : THEMES_2027[m2027];
+        else if (activeTab === 'pixels') base = pixelsYear === 2026 ? THEMES_2026[m2026] : THEMES_2027[m2027];
+        else base = THEMES_2027[m2027];
+
+        const root = document.documentElement, body = document.body;
+        body.classList.remove('theme-dark', 'theme-neon', 'june-2027-special', 'brilliant-2026-trip', 'grand-2026-mode');
+
+        const isJ27 = (activeTab === 'cal2027' && m2027 === 5) || (activeTab === 'trip' && tripYear === 2027);
+        const isT26 = (activeTab === 'arch2026' && archSub !== 'goal2026' && (m2026 === 5 || m2026 === 6)) || (activeTab === 'trip' && tripYear === 2026);
+        if (isGrand26) body.classList.add('grand-2026-mode');
+        else if (isJ27) body.classList.add('june-2027-special');
+        else if (isT26) body.classList.add('brilliant-2026-trip');
+
+        let use = base;
+        if (state.mode === 'aosora') {
+          use = AOSORA_THEME;
+          body.classList.add('theme-dark');
+        } else if (state.mode === 'neon') {
+          body.classList.add('theme-dark', 'theme-neon');
+          root.style.setProperty('--bg-grad', base.neonBg || 'linear-gradient(135deg,#070b19 0%,#111827 55%,#1e1b4b 100%)');
+        } else {
+          if (base.dark || isGrand26) body.classList.add('theme-dark');
+          root.style.setProperty('--bg-grad', base.bg);
+        }
+        if (state.mode === 'aosora') root.style.setProperty('--bg-grad', use.bg);
+
+        root.style.setProperty('--accent', use.accent);
+        root.style.setProperty('--accent-2', use.accent2);
+        root.style.setProperty('--accent-rgb', use.rgb);
+
+        curFx = use.fx || 'stars';
+        curCols = use.cols || [use.accent, '#ffffff'];
+        if ($('btnMode')) $('btnMode').textContent = state.mode === 'vibrant' ? '✨ Vibrant' : state.mode === 'neon' ? '⚡ Neon High' : '🌌 AoSora';
+        if ($('btnFx')) $('btnFx').textContent = state.fx ? '✨ FX: ON' : '✨ FX: OFF';
+        if ($('demoBanner')) $('demoBanner').classList.toggle('show', demoMode);
+        if ($('btnDemo')) $('btnDemo').classList.toggle('btn-accent', demoMode);
+      }
+
+      function initParticles() {
+        const cv = $('fxCanvas'); if (!cv) return;
+        const w = cv.width = window.innerWidth, h = cv.height = window.innerHeight;
+        parts = [];
+        for (let i = 0; i < 48; i++) {
+          parts.push({
+            x: Math.random() * w, y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7,
+            r: Math.random() * 2.8 + 1.4, ph: Math.random() * Math.PI * 2, ci: i % 4
+          });
+        }
+      }
+
+      function spawnBurst(x, y, grand) {
+        if (!state.fx) return;
+        const n = grand ? 26 : 14;
+        for (let i = 0; i < n; i++) {
+          const a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.3;
+          const s = (grand ? 2.2 : 1.4) + Math.random() * 3.0;
+          bursts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: Math.random() * 2.5 + 1.3, life: 1, col: curCols[i % curCols.length] });
+        }
+      }
+
+      function triggerToy() {
+        const w = window.innerWidth, h = window.innerHeight;
+        if (!state.fx) { state.fx = true; saveState(); syncTheme(); }
+        if (curFx === 'jpph' || curFx === 'aurora') {
+          for (let f = 0; f < 4; f++) setTimeout(() => spawnBurst(w * (0.2 + Math.random() * 0.6), h * (0.18 + Math.random() * 0.42), true), f * 150);
+        } else {
+          waves.push({ x: w * 0.5, y: h * 0.38, r: 10, maxR: Math.max(w, h) * 0.45, life: 1, col: curCols[0] });
+          spawnBurst(w * 0.5, h * 0.38, true);
+        }
+        toast(THEMES_2027[m2027].toy + ' activated!');
+      }
+
+      function triggerGrandCelebration() {
+        const w = window.innerWidth, h = window.innerHeight;
+        if (!state.fx) { state.fx = true; saveState(); syncTheme(); }
+        const gCols = ['#facc15','#fef08a','#34d399','#38bdf8','#f472b6','#ffffff'];
+        for (let f = 0; f < 6; f++) {
+          setTimeout(() => {
+            const bx = w * (0.16 + Math.random() * 0.68), by = h * (0.14 + Math.random() * 0.46);
+            for (let i = 0; i < 26; i++) {
+              const a = (Math.PI * 2 * i) / 26, s = 2.0 + Math.random() * 3.6;
+              bursts.push({ x: bx, y: by, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 2.2, life: 1.05, col: gCols[(i + f) % gCols.length] });
+            }
+          }, f * 160);
+        }
+        waves.push({ x: w * 0.5, y: h * 0.38, r: 12, maxR: Math.max(w, h) * 0.58, life: 1.1, col: '#facc15' });
+      }
+
+      function animLoop() {
+        const cv = $('fxCanvas');
+        if (cv) {
+          const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+          ctx.clearRect(0, 0, w, h);
+          if (state.fx) {
+            const t = performance.now() * 0.001;
+            for (let i = 0; i < parts.length; i++) {
+              const p = parts[i];
+              if (curFx === 'petals' || curFx === 'snow') { p.x += Math.sin(t + p.ph) * 0.45; p.y += 0.55 + (p.ci * 0.12); }
+              else if (curFx === 'meteors') { p.x += 1.4; p.y += 0.8; }
+              else if (curFx === 'jpph') { p.x += Math.sin(t * 0.8 + p.ph) * 0.35; p.y -= 0.42; }
+              else { p.x += p.vx; p.y += p.vy; }
+
+              // Gentle mouse repulsion
+              const dx = p.x - mx, dy = p.y - my, dist = Math.hypot(dx, dy);
+              if (dist < 110 && dist > 1) { p.x += (dx / dist) * 1.4; p.y += (dy / dist) * 1.4; }
+              if (p.x < -12) p.x = w + 12; if (p.x > w + 12) p.x = -12;
+              if (p.y < -12) p.y = h + 12; if (p.y > h + 12) p.y = -12;
+
+              const col = curCols[p.ci % curCols.length];
+              ctx.globalAlpha = 0.45 + 0.35 * Math.sin(t * 2 + p.ph);
+              ctx.fillStyle = col;
+              ctx.beginPath();
+              if (curFx === 'petals') { ctx.ellipse(p.x, p.y, p.r * 1.8, p.r * 0.9, t + p.ph, 0, Math.PI * 2); }
+              else if (curFx === 'jpph' && p.ci === 1) { ctx.arc(p.x, p.y, p.r * 1.7, 0, Math.PI * 2); }
+              else { ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); }
+              ctx.fill();
+
+              // Constellation lines on starlight months
+              if (curFx === 'stars' && i < 24) {
+                for (let j = i + 1; j < 24; j++) {
+                  const q = parts[j], d2 = Math.hypot(p.x - q.x, p.y - q.y);
+                  if (d2 < 110) {
+                    ctx.globalAlpha = (1 - d2 / 110) * 0.18;
+                    ctx.strokeStyle = col; ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+                  }
+                }
+              }
+            }
+            // Bursts & Waves
+            for (let i = bursts.length - 1; i >= 0; i--) {
+              const b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.04; b.life -= 0.022;
+              if (b.life <= 0) { bursts.splice(i, 1); continue; }
+              ctx.globalAlpha = b.life; ctx.fillStyle = b.col;
+              ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+            }
+            for (let i = waves.length - 1; i >= 0; i--) {
+              const wv = waves[i]; wv.r += 9; wv.life -= 0.025;
+              if (wv.life <= 0 || wv.r > wv.maxR) { waves.splice(i, 1); continue; }
+              ctx.globalAlpha = wv.life * 0.55; ctx.strokeStyle = wv.col; ctx.lineWidth = 2.5;
+              ctx.beginPath(); ctx.arc(wv.x, wv.y, wv.r, 0, Math.PI * 2); ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+          }
+        }
+        requestAnimationFrame(animLoop);
+      }
+
+      // =====================================================================
+      // CALENDAR RENDERING (2027 & 2026)
+      // =====================================================================
+      function monthStats(y, m) {
+        const ent = getEntries(y), dim = daysInMonth(y, m), vals = [], pts = [];
+        let norm = 0, hazy = 0;
+        for (let d = 1; d <= dim; d++) {
+          const e = ent[dKey(y, m, d)];
+          if (e && e.rating > 0) { vals.push(e.rating); pts.push({ d, r: e.rating }); }
+          if (e && e.status === 'normal') norm++;
+          if (e && e.status === 'hazy') hazy++;
+        }
+        const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+        return { vals, pts, avg, rated: vals.length, dim, norm, hazy };
+      }
+
+      function renderMonthPills(y) {
+        const wrap = $(y === 2027 ? 'pills2027' : 'pills2026'); if (!wrap) return;
+        const cur = y === 2027 ? m2027 : m2026, list = y === 2027 ? THEMES_2027 : THEMES_2026;
+        wrap.innerHTML = M_SHORT.map((nm, i) => `
+          <button class="m-pill${i === cur ? ' active' : ''}" data-action="setMonth" data-year="${y}" data-month="${i}">
+            <span class="dot" style="background:${list[i].accent};"></span>${nm}${(y===2027&&i===5)||(y===2026&&(i===5||i===6))?' ✈️':''}
+          </button>`).join('');
+      }
+
+      function renderHero(y) {
+        const m = y === 2027 ? m2027 : m2026, wrap = $(y === 2027 ? 'hero2027' : 'hero2026');
+        if (!wrap) return;
+        const th = (y === 2027 ? THEMES_2027 : THEMES_2026)[m];
+        const st = monthStats(y, m);
+        const prev = m > 0 ? monthStats(y, m - 1).avg : null;
+        const delta = (st.avg !== null && prev !== null) ? (st.avg - prev) : null;
+        const deltaTxt = delta === null ? '' : ` <span class="mono" style="font-size:0.74rem; color:${delta >= 0 ? '#10b981' : '#f43f5e'};">${delta >= 0 ? '+' : ''}${delta.toFixed(2)} vs ${M_SHORT[m - 1]}</span>`;
+
+        const C = 2 * Math.PI * 36;
+        const dash = st.avg ? C * (1 - st.avg / 10) : C;
+
+        // Inline Sparkline SVG
+        let sparkSvg = '';
+        if (st.pts.length >= 2) {
+          const ptsStr = st.pts.map(p => `${((p.d - 1) / Math.max(1, st.dim - 1)) * 130 + 5},${40 - ((p.r - 1) / 9) * 32}`).join(' ');
+          sparkSvg = `<svg width="140" height="44" viewBox="0 0 140 44" style="display:block;"><polyline fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${ptsStr}"/></svg>`;
+        }
+
+        // Special Emblems (June 2027 Torii + Hinomaru + PH 8-Ray Sun, June/July 2026 Trip, Dec 2026 Grand Goal)
+        let ribbon = '', special = '';
+        if (y === 2027 && m === 5) {
+          ribbon = '<div class="jp-ribbon"></div>';
+          special = `
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+              <svg width="56" height="36" viewBox="0 0 80 52" aria-hidden="true">
+                <circle cx="24" cy="26" r="14" fill="#dc2626"/>
+                <path d="M8 14 H40 M12 20 H36 M16 14 V44 M32 14 V44" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+                <g transform="translate(58,26)">
+                  <circle r="7" fill="#facc15"/>
+                  <path d="M0-14V14 M-14 0H14 M-10-10L10 10 M-10 10L10-10" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <span class="hero-badge" style="margin:0; background:rgba(220,38,38,0.16); color:#dc2626; border-color:rgba(250,204,21,0.85);">🇯🇵🇵🇭 JUNE 5–27 SUMMER TRIP SHOWPIECE</span>
+            </div>`;
+        } else if (y === 2026 && (m === 5 || m === 6)) {
+          ribbon = '<div class="jp-ribbon"></div>';
+          special = `<div class="hero-badge">✈️ 2026 JAPAN × PHILIPPINES TRIP • ${m === 5 ? 'JUNE 13–30' : 'JULY 1–4 FINALE'}</div>`;
+        } else if (y === 2026 && m === 11) {
+          special = `<button class="btn" data-action="jumpGoal2026" style="margin-bottom:8px; border-color:#facc15; background:rgba(250,204,21,0.20);">👑 Dec 2026 Grand Goal: <strong>${esc(state.goal2026.text)}</strong> ${state.goal2026.done ? '✓' : '○'} →</button>`;
+        }
+
+        // Anthem / Song Area (Editable on 2027 | Fixed + Verified YouTube strictly on 2026!)
+        let anthemHtml = '';
+        if (y === 2027) {
+          const curAnthem = state.anthems2027[m] || th.anthem;
+          anthemHtml = `
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:8px;">
+              <button class="btn" data-action="editAnthem" data-month="${m}" style="font-size:0.75rem;">🎵 ${esc(curAnthem)} ✏️</button>
+              <button class="btn btn-accent" data-action="triggerToy" style="font-size:0.75rem;">${th.toy}</button>
+            </div>`;
+        } else {
+          anthemHtml = `
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:9px;">
+              <span class="chip selected">🎵 ${esc(th.song)} — ${esc(th.artist)}</span>
+              <span class="chip">${esc(th.tag)}</span>
+              <a class="btn-yt" href="${th.yt}" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+            </div>`;
+        }
+
+        wrap.innerHTML = `${ribbon}
+          <div style="flex:1; min-width:240px;">
+            ${special}
+            <div class="hero-badge" style="margin-bottom:4px;">${MONTHS[m]} ${y} • ${esc(th.name)}</div>
+            <h1 class="font-serif" style="font-size:clamp(1.5rem,3vw,2.1rem); font-weight:700; line-height:1.12;">${MONTHS[m]} ${y}</h1>
+            <p class="soft" style="font-size:0.84rem; margin-top:3px;">${y === 2027 ? esc(th.sub) : `${esc(th.song)} by ${esc(th.artist)}`}</p>
+            ${anthemHtml}
+          </div>
+          <div class="hero-right">
+            <div>
+              ${sparkSvg}
+              <div class="soft" style="font-size:0.74rem; font-weight:700; margin-top:4px;">${st.rated}/${st.dim} rated${y===2026&&(st.norm||st.hazy)?` • ☀️${st.norm} ☁️${st.hazy}`:''}${deltaTxt}</div>
+            </div>
+            <div class="radial-wrap">
+              <svg width="92" height="92" viewBox="0 0 92 92" style="transform:rotate(-90deg);">
+                <circle cx="46" cy="46" r="36" fill="none" stroke="var(--glass-border)" stroke-width="7"></circle>
+                <circle cx="46" cy="46" r="36" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}" style="transition:stroke-dashoffset 0.5s ease;"></circle>
+              </svg>
+              <div class="radial-center">
+                <div class="radial-val">${st.avg ? st.avg.toFixed(2) : '—'}</div>
+                <div class="radial-lbl">AVG</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // 2027 Interactive Monthly Studio Deck
+      function renderDeck2027() {
+        const wrap = $('deck2027'); if (!wrap) return;
+        const md = getM2027Data(m2027), th = THEMES_2027[m2027], st = monthStats(2027, m2027);
+        const pct = st.avg ? Math.min(100, Math.round((st.avg / md.target) * 100)) : 0;
+        const spark = th.sparks[sparkIdx % th.sparks.length];
+
+        if (!state.deckOpen) {
+          wrap.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong class="font-disp" style="font-size:0.9rem;">🎛️ ${MONTHS[m2027]} Interactive Studio</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-accent" data-action="rateNext2027" style="padding:5px 11px; font-size:0.74rem;">⚡ Rate Next Day</button>
+                <button class="btn" data-action="toggleDeck" style="padding:5px 11px; font-size:0.74rem;">Expand ▾</button>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const fOpts = [['all','All Days'],['peak','🌟 9+ Peak'],['family','❤️ Family'],['song','🎵 Songs'],['note','📝 Notes'],['unrated','⬜ Unrated']];
+        wrap.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong class="font-disp" style="font-size:0.95rem;">🎛️ ${MONTHS[m2027]} 2027 Interactive Studio</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-accent" data-action="rateNext2027" style="padding:5px 11px; font-size:0.74rem;">⚡ Rate Next Day</button>
+              <button class="btn" data-action="revisitDay" style="padding:5px 11px; font-size:0.74rem;">🎲 Revisit Day</button>
+              <button class="btn" data-action="toggleDeck" style="padding:5px 11px; font-size:0.74rem;">Hide ▴</button>
+            </div>
+          </div>
+          <div class="studio-grid">
+            <div>
+              <div style="margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; margin-bottom:4px;">
+                  <span class="soft">🎯 Target Monthly Avg: <strong id="targetValLbl" class="mono">${md.target.toFixed(1)}</strong></span>
+                  <span id="targetPctLbl" class="mono" style="color:var(--accent);">${st.avg ? `${st.avg.toFixed(2)} / ${md.target.toFixed(1)} (${pct}%)` : 'Start rating!'}</span>
+                </div>
+                <input id="targetSlider2027" type="range" min="6" max="10" step="0.1" value="${md.target}" style="width:100%; accent-color:var(--accent);" />
+                <div class="bar-track" style="margin-top:4px;"><div id="targetBarFill" class="bar-fill" style="width:${pct}%;"></div></div>
+              </div>
+              <div style="margin-bottom:10px;">
+                <div class="dim" style="font-size:0.7rem; font-weight:800; margin-bottom:4px;">MONTHLY MANTRA</div>
+                <input id="mantraInp2027" class="inp" value="${esc(md.mantra)}" placeholder="Set your monthly intention..." />
+              </div>
+              <div style="padding:9px 12px; border-radius:12px; background:var(--glass-soft); border:1px solid var(--glass-border); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span style="font-size:0.78rem;">✨ <em>${esc(spark)}</em></span>
+                <button class="btn" data-action="nextSpark" style="padding:4px 9px; font-size:0.7rem; flex-shrink:0;">↻ Spark</button>
+              </div>
+            </div>
+            <div>
+              <div class="dim" style="font-size:0.7rem; font-weight:800; margin-bottom:5px;">MONTHLY QUESTS (${md.quests.filter(q=>q.done).length}/${md.quests.length})</div>
+              <div style="margin-bottom:8px;">
+                ${md.quests.map(q => `
+                  <div class="list-item" style="padding:6px 10px; margin-bottom:5px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <button class="g-chk${q.done?' done':''}" style="width:20px;height:20px;font-size:0.7rem;" data-action="toggleQuest" data-id="${q.id}">${q.done?'✓':''}</button>
+                      <span style="font-size:0.8rem; ${q.done?'text-decoration:line-through;opacity:0.6;':''}">${esc(q.text)}</span>
+                    </div>
+                    <button class="btn btn-danger" data-action="delQuest" data-id="${q.id}" style="padding:2px 7px; font-size:0.68rem;">✕</button>
+                  </div>`).join('')}
+              </div>
+              <div style="display:flex; gap:6px;">
+                <input id="questInp2027" class="inp" style="padding:6px 10px; font-size:0.78rem;" placeholder="Add a ${MONTHS[m2027]} quest..." />
+                <button class="btn btn-accent" data-action="addQuest" style="padding:6px 12px; font-size:0.75rem;">+ Add</button>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--glass-border); display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="dim" style="font-size:0.72rem; font-weight:800;">SPOTLIGHT:</span>
+            <div class="filter-pills">
+              ${fOpts.map(f => `<button class="filter-pill${cal2027Filter===f[0]?' active':''}" data-action="setCalFilter" data-f="${f[0]}">${f[1]}</button>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      function renderBrushBar2026() {
+        const wrap = $('brushBar2026'); if (!wrap) return;
+        const items = [['inspect','🔍 Inspect'],['normal','☀️ Normal'],['hazy','☁️ Hazy'],['erase','🧹 Erase'],
+          ['10','10'],['9','9'],['8','8'],['7','7'],['6','6'],['5','5'],['4','4'],['3','3'],['2','2'],['1','1']];
+        wrap.innerHTML = `<span class="dim" style="font-size:0.74rem; font-weight:800; margin-right:4px;">2026 QUICK-PAINT:</span>` +
+          items.map(b => `<button class="brush-btn${brush2026===b[0]?' active':''}" data-action="setBrush" data-b="${b[0]}">${b[1]}</button>`).join('');
+      }
+
+      function renderCalendarGrid(y) {
+        const m = y === 2027 ? m2027 : m2026, wrap = $(y === 2027 ? 'grid2027' : 'grid2026');
+        if (!wrap) return;
+        const ent = getEntries(y), firstDow = new Date(y, m, 1).getDay(), dim = daysInMonth(y, m);
+        let html = '<div class="cal-grid">' + DOW.map(d => `<div class="cal-dow">${d}</div>`).join('') + '<div class="cal-dow">Wk Avg</div>';
+
+        let cells = [];
+        for (let i = 0; i < firstDow; i++) cells.push(null);
+        for (let d = 1; d <= dim; d++) cells.push(d);
+        while (cells.length % 7 !== 0) cells.push(null);
+
+        for (let w = 0; w < cells.length; w += 7) {
+          let wkSum = 0, wkCnt = 0;
+          for (let i = 0; i < 7; i++) {
+            const d = cells[w + i];
+            if (!d) { html += '<div class="day-cell empty"></div>'; continue; }
+            const k = dKey(y, m, d), e = ent[k] || {}, td = tripDayNum(y, m, d);
+            if (e.rating > 0) { wkSum += e.rating; wkCnt++; }
+            const rm = ratingMeta(e.rating);
+
+            let dimmed = false;
+            if (y === 2027 && cal2027Filter !== 'all') {
+              if (cal2027Filter === 'peak' && !(e.rating >= 9)) dimmed = true;
+              if (cal2027Filter === 'family' && !e.family && !(e.fam >= 4)) dimmed = true;
+              if (cal2027Filter === 'song' && !e.song) dimmed = true;
+              if (cal2027Filter === 'note' && !e.note) dimmed = true;
+              if (cal2027Filter === 'unrated' && e.rating > 0) dimmed = true;
+            }
+
+            let center = '<span class="dim" style="font-size:0.72rem; align-self:center; opacity:0.45;">+</span>';
+            if (e.rating > 0) center = `<div class="day-rating" style="background:${rm.bg}; color:${rm.fg};">${Number.isInteger(e.rating) ? e.rating : e.rating.toFixed(1)}</div>`;
+            else if (e.status === 'normal') center = `<div style="align-self:center; font-size:0.86rem; font-weight:700;">☀️ Normal</div>`;
+            else if (e.status === 'hazy') center = `<div style="align-self:center; font-size:0.82rem; font-weight:700; opacity:0.8;">☁️ Hazy</div>`;
+
+            const icons = (e.family ? '❤️' : '') + (e.song ? '🎵' : '') + (e.note ? '📝' : '');
+            html += `
+              <button class="day-cell${td ? ' trip-day' : ''}${dimmed ? ' dimmed' : ''}" data-action="dayClick" data-year="${y}" data-key="${k}">
+                <div class="day-top">
+                  <span class="day-num">${d}</span>
+                  ${td ? `<span class="trip-tag">D${td}</span>` : (e.mood ? `<span style="font-size:0.76rem;">${e.mood.split(' ')[0]}</span>` : '')}
+                </div>
+                ${center}
+                <div class="day-icons">${icons}</div>
+              </button>`;
+          }
+          html += `<div class="wk-avg"><span>${wkCnt ? (wkSum / wkCnt).toFixed(1) : '—'}</span><span style="font-size:0.58rem; opacity:0.7;">AVG</span></div>`;
+        }
+        html += '</div>';
+        wrap.innerHTML = html;
+      }
+
+      // =====================================================================
+      // JP x PH TRIP HUB (2027 JUN 5-27 & 2026 JUN 13-JUL 4)
+      // =====================================================================
+      function renderTripHub() {
+        if ($('tripBtn2027')) $('tripBtn2027').classList.toggle('active', tripYear === 2027);
+        if ($('tripBtn2026')) $('tripBtn2026').classList.toggle('active', tripYear === 2026);
+        const ent = getEntries(tripYear);
+        const tripDates = [];
+        if (tripYear === 2027) {
+          for (let d = 5; d <= 27; d++) tripDates.push({ m: 5, d, lbl: `Jun ${d}`, key: dKey(2027, 5, d), n: d - 4 });
+        } else {
+          for (let d = 13; d <= 30; d++) tripDates.push({ m: 5, d, lbl: `Jun ${d}`, key: dKey(2026, 5, d), n: d - 12 });
+          for (let d = 1; d <= 4; d++) tripDates.push({ m: 6, d, lbl: `Jul ${d}`, key: dKey(2026, 6, d), n: 18 + d });
+        }
+
+        const rated = tripDates.map(x => ent[x.key]?.rating || 0).filter(v => v > 0);
+        const avg = rated.length ? (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(2) : '—';
+        const diffDays = Math.ceil((new Date('2027-06-05T00:00:00') - new Date()) / 86400000);
+        const cdTxt = tripYear === 2027
+          ? (diffDays > 0 ? `⏳ ${diffDays} days until takeoff!` : '✈️ Trip Time / Completed!')
+          : '✨ Core Memory Archived — 22 Days Across Japan & Philippines';
+
+        if ($('tripHero')) {
+          $('tripHero').innerHTML = `<div class="jp-ribbon"></div>
+            <div>
+              <div class="hero-badge">🇯🇵 JAPAN × 🇵🇭 PHILIPPINES • ${tripYear === 2027 ? 'JUNE 5 – 27, 2027' : 'JUNE 13 – JULY 4, 2026'}</div>
+              <h2 class="font-serif" style="font-size:1.8rem; font-weight:700;">${tripYear === 2027 ? 'Que Sera Sera Summer Sequel' : 'The Best Trip Ever (2026)'}</h2>
+              <p class="soft" style="font-size:0.84rem; margin-top:4px;">${cdTxt}</p>
+            </div>
+            <div style="display:flex; gap:14px; align-items:center;">
+              <div style="text-align:center;"><div class="font-disp" style="font-size:1.7rem; font-weight:800; color:var(--accent);">${avg}</div><div class="dim" style="font-size:0.7rem; font-weight:800;">TRIP AVG</div></div>
+              <div style="text-align:center;"><div class="font-disp" style="font-size:1.7rem; font-weight:800;">${rated.length}/${tripDates.length}</div><div class="dim" style="font-size:0.7rem; font-weight:800;">DAYS RATED</div></div>
+            </div>`;
+        }
+
+        const stops = tripYear === 2027 ? state.trip2027.stops : state.trip2026Stops;
+        if ($('tripRoute')) {
+          $('tripRoute').innerHTML = stops.map((s, i) => `
+            <button class="route-stop" data-action="editStop" data-idx="${i}" style="text-align:left;">
+              <div style="font-size:0.74rem; font-weight:800; color:var(--accent);">${s.flag} ${esc(s.dates)}</div>
+              <div class="font-disp" style="font-size:0.98rem; font-weight:800; margin:2px 0;">${esc(s.title)}</div>
+              <div class="soft" style="font-size:0.76rem;">${esc(s.note)}</div>
+            </button>`).join('');
+        }
+
+        if ($('tripDaysGrid')) {
+          $('tripDaysGrid').innerHTML = tripDates.map(x => {
+            const e = ent[x.key] || {}, rm = ratingMeta(e.rating);
+            return `
+              <button class="trip-day-card" data-action="openDayModal" data-year="${tripYear}" data-key="${x.key}">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="trip-tag">Day ${x.n}</span>
+                  <span class="mono soft" style="font-size:0.74rem; font-weight:700;">${x.lbl}</span>
+                </div>
+                <div style="margin:4px 0;">
+                  ${e.rating > 0
+                    ? `<span class="day-rating" style="display:inline-block; font-size:1.05rem; background:${rm.bg}; color:${rm.fg};">${e.rating.toFixed(1)}</span>`
+                    : (e.status === 'normal' ? '<span style="font-size:0.8rem;font-weight:700;">☀️ Normal</span>'
+                      : e.status === 'hazy' ? '<span style="font-size:0.8rem;font-weight:700;">☁️ Hazy</span>'
+                      : '<span class="dim" style="font-size:0.78rem;">Tap to rate +</span>')}
+                </div>
+                <div class="soft" style="font-size:0.74rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(e.note || e.family || e.song || 'No note yet')}</div>
+              </button>`;
+          }).join('');
+        }
+
+        if ($('bucketList')) {
+          $('bucketList').innerHTML = state.trip2027.bucket.map(b => `
+            <div class="list-item">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <button class="g-chk${b.done?' done':''}" data-action="toggleBucket" data-id="${b.id}">${b.done?'✓':''}</button>
+                <span style="${b.done?'text-decoration:line-through;opacity:0.6;':''}">${esc(b.text)}</span>
+              </div>
+              <button class="btn btn-danger" data-action="delBucket" data-id="${b.id}" style="padding:4px 8px; font-size:0.72rem;">✕</button>
+            </div>`).join('');
+        }
+      }
+
+      // =====================================================================
+      // GOALS SANCTUARY (2027 HIGH SCHOOL + GRAND DECEMBER 2026 MONUMENT)
+      // =====================================================================
+      function buildGrand2026Html() {
+        const g = state.goal2026, done = !!g.done;
+        return `
+          <div class="grand-monument">
+            <div class="hero-badge" style="border-color:rgba(250,204,21,0.85); color:#facc15; background:rgba(250,204,21,0.16);">✦ DECEMBER 2026 • THE ONE &amp; ONLY 2026 GOAL ✦</div>
+            <h2 class="grand-title">${esc(g.text)}</h2>
+            <p class="font-serif" style="font-style:italic; font-size:1.05rem; opacity:0.92; max-width:540px; margin:4px auto 0;">
+              “After everything you fought through, making 2026 the best year of your life was the greatest victory of all.”
+            </p>
+            <button class="grand-seal${done?' achieved':''}" data-action="toggleGoal2026" aria-label="Toggle 2026 Goal Checkmark">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <path d="M14 34 L27 47 L51 19" stroke="${done?'#ffffff':'rgba(250,204,21,0.5)'}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div>
+              <span class="btn" style="pointer-events:none; ${done?'background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;':''}">
+                ${done ? '✓ GOAL ACHIEVED — DECEMBER 2026' : '○ CLICK SEAL TO MARK ACHIEVED'}
+              </span>
+            </div>
+            <div class="arc-row">
+              <div class="arc-step">🌧️ 2024 • Survived the Storm</div><span style="color:#facc15;font-weight:800;">→</span>
+              <div class="arc-step">🌤️ 2025 • Bounced Back</div><span style="color:#facc15;font-weight:800;">→</span>
+              <div class="arc-step hi">👑 2026 • Best Year &amp; Happy ✓</div><span style="color:#facc15;font-weight:800;">→</span>
+              <div class="arc-step">🚀 2027 • Even Greater</div>
+            </div>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+              <button class="btn btn-jpph" data-action="celebrate2026">🎆 Celebrate 2026</button>
+              <button class="btn" data-action="setGoalsSub" data-sub="2027">🎯 View 2027 High School Goals</button>
+            </div>
+            <div style="max-width:540px; margin:0 auto; text-align:left;">
+              <label style="display:block; font-size:0.74rem; font-weight:800; color:#facc15; margin-bottom:5px;">✨ CLOSING NOTE TO YOURSELF — DECEMBER 2026</label>
+              <textarea class="ta" data-goal2026-note="1" placeholder="Write a note to 15-year-old you about why 2026 made you happy...">${esc(g.note || '')}</textarea>
+            </div>
+          </div>`;
+      }
+
+      function renderGoals() {
+        const p27 = $('goalsPanel-2027'), p26 = $('goalsPanel-2026'), archP26 = $('archPanel-goal2026');
+        if ($('goalsSub2027')) $('goalsSub2027').classList.toggle('active', goalsSub === '2027');
+        if ($('goalsSub2026')) $('goalsSub2026').classList.toggle('active', goalsSub === '2026');
+        if (p27) p27.style.display = goalsSub === '2027' ? 'block' : 'none';
+        if (p26) p26.style.display = goalsSub === '2026' ? 'block' : 'none';
+
+        const grandHtml = buildGrand2026Html();
+        const typingNote = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.goal2026Note;
+        if (!typingNote) {
+          if (p26) p26.innerHTML = grandHtml;
+          if (archP26) archP26.innerHTML = grandHtml;
+        }
+
+        const list = state.goals2027 || [], doneCnt = list.filter(g => g.done).length;
+        const pct = list.length ? Math.round((doneCnt / list.length) * 100) : 0;
+        const C = 2 * Math.PI * 36, dash = C * (1 - pct / 100);
+
+        if ($('goals2027Hero')) {
+          $('goals2027Hero').innerHTML = `
+            <div>
+              <div class="hero-badge">🎓 HIGH SCHOOL &amp; 2027 ROADMAP</div>
+              <h2 class="font-serif" style="font-size:1.8rem; font-weight:700;">2027 High School Goals</h2>
+              <p class="soft" style="font-size:0.83rem; margin-top:4px; max-width:540px;">Track your high school &amp; monthly milestones. Copy your list from your other chat and hit <strong>📋 Bulk Paste Goals</strong> to import them all in 1 click.</p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                <span class="chip selected">🏆 ${doneCnt} / ${list.length} Achieved</span>
+                <button class="chip" data-action="setGoalsSub" data-sub="2026" style="border-color:rgba(250,204,21,0.8);">👑 2026 Goal: ${esc(state.goal2026.text)} ${state.goal2026.done?'✓':'○'}</button>
+              </div>
+            </div>
+            <div class="radial-wrap">
+              <svg width="92" height="92" viewBox="0 0 92 92" style="transform:rotate(-90deg);">
+                <circle cx="46" cy="46" r="36" fill="none" stroke="var(--glass-border)" stroke-width="7"></circle>
+                <circle cx="46" cy="46" r="36" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}"></circle>
+              </svg>
+              <div class="radial-center"><div class="radial-val">${pct}%</div><div class="radial-lbl">DONE</div></div>
+            </div>`;
+        }
+
+        if ($('goalsCatFilters')) {
+          const cats = [['all','All Pillars']].concat(Object.keys(GOAL_CATS).map(k => [k, GOAL_CATS[k].label]));
+          $('goalsCatFilters').innerHTML = cats.map(c => `<button class="filter-pill${goalsCatFilter===c[0]?' active':''}" data-action="setGoalCat" data-cat="${c[0]}">${c[1]}</button>`).join('');
+        }
+        if ($('goalsScopeFilters')) {
+          const scs = [['all','All'],['year','🌟 Full Year'],['monthly','📅 Monthly'],['open','⬜ Open']];
+          $('goalsScopeFilters').innerHTML = scs.map(s => `<button class="filter-pill${goalsScopeFilter===s[0]?' active':''}" data-action="setGoalScope" data-scope="${s[0]}">${s[1]}</button>`).join('');
+        }
+
+        const fil = list.filter(g => {
+          if (goalsCatFilter !== 'all' && g.cat !== goalsCatFilter) return false;
+          if (goalsScopeFilter === 'year' && g.month !== 'year') return false;
+          if (goalsScopeFilter === 'monthly' && g.month === 'year') return false;
+          if (goalsScopeFilter === 'open' && g.done) return false;
+          return true;
+        });
+        if ($('goals2027List')) {
+          $('goals2027List').innerHTML = fil.length ? fil.map(g => {
+            const c = GOAL_CATS[g.cat] || GOAL_CATS.hs;
+            const ml = g.month === 'year' ? '🌟 Full Year 2027' : `📅 ${MONTHS[parseInt(g.month, 10)]}`;
+            return `
+              <div class="goal-row${g.done?' done':''}">
+                <div style="display:flex; align-items:flex-start; gap:10px; flex:1; min-width:0;">
+                  <button class="g-chk${g.done?' done':''}" data-action="toggleGoal2027" data-id="${g.id}">${g.done?'✓':''}</button>
+                  <div style="min-width:0; flex:1;">
+                    <div class="g-txt" style="font-size:0.88rem; font-weight:700;">${esc(g.text)}</div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+                      <span class="chip" style="padding:2px 8px; font-size:0.68rem; color:${c.color}; border-color:${c.color}55;">${c.label}</span>
+                      <span class="chip mono" style="padding:2px 8px; font-size:0.68rem;">${ml}</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:5px;">
+                  <button class="btn" data-action="editGoal2027" data-id="${g.id}" style="padding:4px 8px; font-size:0.72rem;">✏️</button>
+                  <button class="btn btn-danger" data-action="delGoal2027" data-id="${g.id}" style="padding:4px 8px; font-size:0.72rem;">✕</button>
+                </div>
+              </div>`;
+          }).join('') : `<div class="soft" style="text-align:center; padding:18px; font-size:0.84rem;">No goals match this filter yet — add one above or use <strong>📋 Bulk Paste Goals</strong>!</div>`;
+        }
+
+        if ($('goals2027MonthBoard')) {
+          $('goals2027MonthBoard').innerHTML = MONTHS.map((mn, i) => {
+            const mg = list.filter(g => String(g.month) === String(i));
+            return `
+              <div class="goals-month-card" style="border-top:3px solid ${THEMES_2027[i].accent};">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                  <strong class="font-disp" style="font-size:0.9rem;">${mn}${i===5?' 🇯🇵🇵🇭':''}</strong>
+                  <span class="mono dim" style="font-size:0.72rem;">${mg.filter(x=>x.done).length}/${mg.length}</span>
+                </div>
+                ${mg.length ? mg.map(g => `
+                  <div style="display:flex; align-items:center; gap:6px; font-size:0.77rem; margin-bottom:4px;">
+                    <button class="g-chk${g.done?' done':''}" style="width:18px;height:18px;font-size:0.66rem;" data-action="toggleGoal2027" data-id="${g.id}">${g.done?'✓':''}</button>
+                    <span style="${g.done?'text-decoration:line-through;opacity:0.55;':''}">${esc(g.text)}</span>
+                  </div>`).join('') : '<div class="dim" style="font-size:0.73rem; font-style:italic;">No monthly goals yet</div>'}
+              </div>`;
+          }).join('');
+        }
+      }
+
+      // =====================================================================
+      // MATH & STATS LAB + SONG REPETITIVENESS & 2026 CHAMPION
+      // =====================================================================
+      function pearson(xs, ys) {
+        const n = xs.length; if (n < 3) return null;
+        const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+        let num = 0, dx = 0, dy = 0;
+        for (let i = 0; i < n; i++) { num += (xs[i] - mx) * (ys[i] - my); dx += (xs[i] - mx) ** 2; dy += (ys[i] - my) ** 2; }
+        return (dx > 0 && dy > 0) ? num / Math.sqrt(dx * dy) : null;
+      }
+
+      function renderMathLab() {
+        if ($('mathBtn2027')) $('mathBtn2027').classList.toggle('active', mathYear === 2027);
+        if ($('mathBtn2026')) $('mathBtn2026').classList.toggle('active', mathYear === 2026);
+        const wrap = $('mathContent'); if (!wrap) return;
+        const ent = getEntries(mathYear);
+
+        // Gather chronological rated entries & songs
+        const seq = [], allSongs = {}, monthlySongRows = [];
+        for (let m = 0; m < 12; m++) {
+          const dim = daysInMonth(mathYear, m), mCounts = {};
+          let mLogged = 0, maxSt = 0, curSt = 0, prevS = '';
+          for (let d = 1; d <= dim; d++) {
+            const e = ent[dKey(mathYear, m, d)];
+            if (e && e.rating > 0) seq.push({ m, d, dow: new Date(mathYear, m, d).getDay(), ...e });
+            if (e && e.song && e.song.trim()) {
+              const s = e.song.trim();
+              mCounts[s] = (mCounts[s] || 0) + 1;
+              allSongs[s] = (allSongs[s] || 0) + 1;
+              mLogged++;
+              curSt = (s === prevS) ? curSt + 1 : 1;
+              if (curSt > maxSt) maxSt = curSt;
+              prevS = s;
+            } else { curSt = 0; prevS = ''; }
+          }
+          const ks = Object.keys(mCounts);
+          const repR = mLogged ? (1 - ks.length / mLogged) : null;
+          let hhi = 0, H = 0, topS = '—', topC = 0;
+          ks.forEach(k => {
+            const p = mCounts[k] / mLogged;
+            hhi += p * p; H -= p * Math.log2(p);
+            if (mCounts[k] > topC) { topC = mCounts[k]; topS = k; }
+          });
+          monthlySongRows.push({ m, n: mLogged, k: ks.length, repR, hhi, H, topS, topC, maxSt });
+        }
+
+        // 2026 Song Champion Banner (exact calculation from THEMES_2026)
+        const songCrown = `
+          <div class="card" style="padding:18px; margin-bottom:14px; border-color:rgba(250,204,21,0.55);">
+            <div class="hero-badge" style="color:#eab308; border-color:rgba(250,204,21,0.7);">🏆 2026 SONG OF THE YEAR CHAMPION</div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+              <div>
+                <h3 class="font-serif" style="font-size:1.45rem; font-weight:700;">Que Sera Sera [on "Harmony" ver.] — Mrs. GREEN APPLE</h3>
+                <p class="soft" style="font-size:0.82rem; margin-top:3px;">
+                  Undisputed 2026 Winner with <strong>3 Monthly Crowns</strong> (July, September, November — <strong>91 calendar days / 24.9%</strong> of 2026)!
+                  Runners-up: <strong>lulu.</strong> (62 days: May, Oct), <strong>Lilac [on Harmony]</strong> (61 days: Jun, Dec), <strong>Sunny</strong> (59 days: Feb–Mar 2-month streak).
+                </p>
+              </div>
+              <a class="btn-yt" href="https://www.youtube.com/watch?v=_hlwNVrj32U" target="_blank" rel="noopener noreferrer">▶ Play 2026 Winner</a>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-top:12px;">
+              <div class="kpi-box"><div class="kpi-val">66.7%</div><div class="kpi-lbl">Mrs. GREEN APPLE (8/12 mo)</div></div>
+              <div class="kpi-box"><div class="kpi-val">25.0%</div><div class="kpi-lbl">Yorushika (3/12 mo)</div></div>
+              <div class="kpi-box"><div class="kpi-val">50.0%</div><div class="kpi-lbl">"on Harmony" Live Era (6/12)</div></div>
+              <div class="kpi-box"><div class="kpi-val">8.3%</div><div class="kpi-lbl">Tatsuya Kitani (1/12 mo)</div></div>
+            </div>
+          </div>`;
+
+        // Song Repetitiveness Table (per month)
+        const topYearSongs = Object.entries(allSongs).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        const songLabHtml = `
+          <div class="card" style="padding:18px; margin-bottom:14px; overflow-x:auto;">
+            <h3 class="font-disp" style="font-size:1.05rem; font-weight:800; margin-bottom:4px;">🎵 ${mathYear} Song Repetitiveness Lab (R = 1 − k/n • HHI • Entropy H)</h3>
+            <p class="dim" style="font-size:0.75rem; margin-bottom:10px;">Measures how heavily you looped tracks each month from your daily Song of the Day logs.</p>
+            <table class="tbl">
+              <thead><tr><th>Month</th><th>Logs (n)</th><th>Unique (k)</th><th>Repeat R</th><th>Loop HHI</th><th>Entropy H</th><th>Top Song</th><th>Max Streak</th></tr></thead>
+              <tbody>
+                ${monthlySongRows.map(r => `
+                  <tr>
+                    <td><strong>${M_SHORT[r.m]}</strong></td>
+                    <td class="mono">${r.n}</td>
+                    <td class="mono">${r.k}</td>
+                    <td class="mono">${r.repR !== null ? (r.repR * 100).toFixed(0) + '%' : '—'}</td>
+                    <td class="mono">${r.n ? r.hhi.toFixed(2) : '—'}</td>
+                    <td class="mono">${r.n ? r.H.toFixed(2) + 'b' : '—'}</td>
+                    <td>${esc(r.topS)}${r.topC ? ` (${r.topC}×)` : ''}</td>
+                    <td class="mono">${r.maxSt ? r.maxSt + 'd' : '—'}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+            ${topYearSongs.length ? `<div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:6px;">
+              <span class="dim" style="font-size:0.74rem; font-weight:800;">${mathYear} DAILY LOG LEADERS:</span>
+              ${topYearSongs.map((s, i) => `<span class="chip${i===0?' selected':''}">#${i+1} ${esc(s[0])} (${s[1]}×)</span>`).join('')}
+            </div>` : ''}
+          </div>`;
+
+        if (!seq.length) {
+          wrap.innerHTML = songCrown + `
+            <div class="card" style="padding:26px; text-align:center; margin-bottom:14px;">
+              <h3 class="font-serif" style="font-size:1.35rem; margin-bottom:6px;">No ${mathYear} ratings logged yet!</h3>
+              <p class="soft" style="font-size:0.84rem; margin-bottom:12px;">Rate a few days on your calendar—or click <strong>🧪 Toggle Sample Math Data</strong> above to explore Power Means, OLS Regression, Markov Chains, Correlations &amp; ANOVA right now.</p>
+              <button class="btn btn-accent" data-action="toggleDemo">🧪 Preview Sample Math Data</button>
+            </div>` + songLabHtml;
+          return;
+        }
+
+        const vals = seq.map(x => x.rating), n = vals.length;
+        const sorted = [...vals].sort((a, b) => a - b);
+        const am = vals.reduce((a, b) => a + b, 0) / n;
+        const gm = Math.exp(vals.reduce((a, b) => a + Math.log(b), 0) / n);
+        const hm = n / vals.reduce((a, b) => a + 1 / b, 0);
+        const qm = Math.sqrt(vals.reduce((a, b) => a + b * b, 0) / n);
+        const med = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+        const variance = vals.reduce((a, b) => a + (b - am) ** 2, 0) / n;
+        const sd = Math.sqrt(variance);
+        const skew = sd > 0 ? vals.reduce((a, b) => a + ((b - am) / sd) ** 3, 0) / n : 0;
+        const kurt = sd > 0 ? vals.reduce((a, b) => a + ((b - am) / sd) ** 4, 0) / n - 3 : 0;
+
+        // Gini & Trapezoidal Integral
+        let giniNum = 0;
+        for (let i = 0; i < n; i++) giniNum += (2 * (i + 1) - n - 1) * sorted[i];
+        const gini = (n > 1 && am > 0) ? giniNum / (n * n * am) : 0;
+        let integral = 0;
+        for (let i = 1; i < n; i++) integral += (vals[i - 1] + vals[i]) * 0.5;
+
+        // OLS Linear Regression y = mx + b
+        const xs = vals.map((_, i) => i + 1);
+        const mxBar = (n + 1) / 2;
+        let sxy = 0, sxx = 0;
+        for (let i = 0; i < n; i++) { sxy += (xs[i] - mxBar) * (vals[i] - am); sxx += (xs[i] - mxBar) ** 2; }
+        const slope = sxx > 0 ? sxy / sxx : 0, intercept = am - slope * mxBar;
+        let ssRes = 0, ssTot = 0;
+        for (let i = 0; i < n; i++) { ssRes += (vals[i] - (slope * xs[i] + intercept)) ** 2; ssTot += (vals[i] - am) ** 2; }
+        const r2 = ssTot > 0 ? Math.max(0, 1 - ssRes / ssTot) : 0;
+
+        // Trend + OLS SVG
+        const W = 420, H = 130;
+        const px = i => 12 + (i / Math.max(1, n - 1)) * (W - 24);
+        const py = v => H - 14 - ((v - 1) / 9) * (H - 28);
+        const polyPts = vals.map((v, i) => `${px(i).toFixed(1)},${py(v).toFixed(1)}`).join(' ');
+        const y0 = Math.max(1, Math.min(10, slope * 1 + intercept)), y1 = Math.max(1, Math.min(10, slope * n + intercept));
+
+        // Markov Chain 3x3 (Low <6, Mid 6-8, Peak >=8.5)
+        const stIdx = v => v >= 8.5 ? 2 : v >= 6 ? 1 : 0;
+        const mk = [[0,0,0],[0,0,0],[0,0,0]];
+        for (let i = 1; i < n; i++) mk[stIdx(vals[i - 1])][stIdx(vals[i])]++;
+        const mkLbl = ['Low (<6)', 'Mid (6–8)', 'Peak (8.5+)'];
+
+        // Pearson Factor Correlations
+        const famPairs = seq.filter(x => x.fam > 0), stemPairs = seq.filter(x => x.stem > 0), egyPairs = seq.filter(x => x.egy > 0);
+        const rFam = pearson(famPairs.map(x => x.fam), famPairs.map(x => x.rating));
+        const rStem = pearson(stemPairs.map(x => x.stem), stemPairs.map(x => x.rating));
+        const rEgy = pearson(egyPairs.map(x => x.egy), egyPairs.map(x => x.rating));
+
+        // Day-of-Week ANOVA F-Statistic
+        const dowG = Array.from({ length: 7 }, () => []);
+        seq.forEach(x => dowG[x.dow].push(x.rating));
+        const actG = dowG.filter(g => g.length > 0);
+        let ssb = 0, ssw = 0;
+        actG.forEach(g => {
+          const gm2 = g.reduce((a, b) => a + b, 0) / g.length;
+          ssb += g.length * (gm2 - am) ** 2;
+          g.forEach(v => { ssw += (v - gm2) ** 2; });
+        });
+        const dfB = actG.length - 1, dfW = n - actG.length;
+        const fStat = (dfB > 0 && dfW > 0 && ssw > 0) ? (ssb / dfB) / (ssw / dfW) : 0;
+
+        // Histogram bins (1..10)
+        const bins = Array(10).fill(0);
+        vals.forEach(v => bins[Math.min(9, Math.max(0, Math.floor(v) - 1))]++);
+        const maxBin = Math.max(1, ...bins);
+
+        wrap.innerHTML = songCrown + `
+          <div class="kpi-grid">
+            <div class="kpi-box"><div class="kpi-val">${am.toFixed(2)}</div><div class="kpi-lbl">Arithmetic Mean (AM)</div></div>
+            <div class="kpi-box"><div class="kpi-val">${med.toFixed(2)}</div><div class="kpi-lbl">Median</div></div>
+            <div class="kpi-box"><div class="kpi-val">${sd.toFixed(2)}</div><div class="kpi-lbl">Std Dev (σ)</div></div>
+            <div class="kpi-box"><div class="kpi-val">${qm.toFixed(2)}</div><div class="kpi-lbl">Quadratic Mean (QM)</div></div>
+            <div class="kpi-box"><div class="kpi-val">${gm.toFixed(2)}</div><div class="kpi-lbl">Geometric Mean (GM)</div></div>
+            <div class="kpi-box"><div class="kpi-val">${hm.toFixed(2)}</div><div class="kpi-lbl">Harmonic Mean (HM)</div></div>
+          </div>
+
+          <div class="math-grid">
+            <div class="card" style="padding:18px;">
+              <h3 class="font-disp" style="font-size:1rem; font-weight:800; margin-bottom:4px;">📈 OLS Linear Regression &amp; Integral</h3>
+              <p class="mono dim" style="font-size:0.74rem; margin-bottom:8px;">y = ${slope >= 0 ? '+' : ''}${slope.toFixed(4)}x + ${intercept.toFixed(2)} • R² = ${r2.toFixed(3)} • ∫y dx = ${integral.toFixed(1)}</p>
+              <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; background:var(--glass-soft); border-radius:12px;">
+                <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${polyPts}"/>
+                <line x1="${px(0)}" y1="${py(y0)}" x2="${px(n-1)}" y2="${py(y1)}" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 4"/>
+              </svg>
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; margin-top:8px;" class="mono soft">
+                <span>Skewness: ${skew.toFixed(2)}</span><span>Kurtosis: ${kurt.toFixed(2)}</span><span>Gini: ${gini.toFixed(3)}</span>
+              </div>
+            </div>
+
+            <div class="card" style="padding:18px;">
+              <h3 class="font-disp" style="font-size:1rem; font-weight:800; margin-bottom:8px;">📊 Rating Distribution &amp; Z-Score Lab</h3>
+              <div style="display:flex; align-items:flex-end; gap:5px; height:96px; margin-bottom:10px;">
+                ${bins.map((b, i) => `
+                  <div style="flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+                    <div style="width:100%; height:${Math.max(4, (b / maxBin) * 78)}px; border-radius:6px 6px 2px 2px; background:var(--accent); opacity:${b?0.9:0.2};"></div>
+                    <span class="mono dim" style="font-size:0.68rem; margin-top:3px;">${i+1}</span>
+                  </div>`).join('')}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.78rem;">
+                <span class="soft">Test Score:</span>
+                <input id="zTestInp" type="number" min="1" max="10" step="0.5" value="9.0" class="inp" style="width:74px; padding:5px 8px;" />
+                <span id="zTestOut" class="mono" style="color:var(--accent); font-weight:700;"></span>
+              </div>
+            </div>
+
+            <div class="card" style="padding:18px;">
+              <h3 class="font-disp" style="font-size:1rem; font-weight:800; margin-bottom:8px;">🔀 3×3 Markov Chain Transition Matrix</h3>
+              <table class="tbl">
+                <thead><tr><th>From → To</th><th>Low</th><th>Mid</th><th>Peak</th></tr></thead>
+                <tbody>
+                  ${mk.map((row, i) => {
+                    const tot = row.reduce((a, b) => a + b, 0) || 1;
+                    return `<tr><td><strong>${mkLbl[i]}</strong></td>${row.map(c => `<td class="mono">${Math.round((c / tot) * 100)}%</td>`).join('')}</tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card" style="padding:18px;">
+              <h3 class="font-disp" style="font-size:1rem; font-weight:800; margin-bottom:8px;">🔬 Pearson Correlations &amp; Day-of-Week ANOVA</h3>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+                ${[['❤️ Family vs Rating', rFam], ['🔬 STEM vs Rating', rStem], ['⚡ Energy vs Rating', rEgy]].map(x => `
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:3px;">
+                      <span>${x[0]}</span><strong class="mono">${x[1] !== null ? 'r = ' + x[1].toFixed(2) : 'Need 3+ logs'}</strong>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${x[1] !== null ? Math.round(((x[1] + 1) / 2) * 100) : 0}%;"></div></div>
+                  </div>`).join('')}
+              </div>
+              <div class="mono soft" style="font-size:0.76rem;">One-Way Day-of-Week ANOVA: <strong>F = ${fStat.toFixed(2)}</strong> • Best Day: <strong>${DOW[dowG.map(g=>g.length?g.reduce((a,b)=>a+b,0)/g.length:0).indexOf(Math.max(...dowG.map(g=>g.length?g.reduce((a,b)=>a+b,0)/g.length:0)))]}</strong></div>
+            </div>
+          </div>` + songLabHtml;
+
+        // Wire Z-Score calculator
+        const updZ = () => {
+          const inp = $('zTestInp'), out = $('zTestOut'); if (!inp || !out) return;
+          const v = parseFloat(inp.value) || 8;
+          const z = sd > 0 ? (v - am) / sd : 0;
+          const pct = Math.round((sorted.filter(x => x <= v).length / n) * 100);
+          out.textContent = `z = ${z >= 0 ? '+' : ''}${z.toFixed(2)}σ • Top ${Math.max(1, 100 - pct)}% (${pct}th pct)`;
+        };
+        updZ();
+        if ($('zTestInp')) $('zTestInp').oninput = updZ;
+      }
+
+      // =====================================================================
+      // YEAR IN PIXELS & 2026 SOUNDTRACK / VAULT
+      // =====================================================================
+      function renderPixels() {
+        if ($('pxBtn2027')) $('pxBtn2027').classList.toggle('active', pixelsYear === 2027);
+        if ($('pxBtn2026')) $('pxBtn2026').classList.toggle('active', pixelsYear === 2026);
+        const ent = getEntries(pixelsYear), vals = [];
+        let norm = 0, hazy = 0, bestStreak = 0, curStreak = 0;
+
+        for (let m = 0; m < 12; m++) {
+          for (let d = 1; d <= daysInMonth(pixelsYear, m); d++) {
+            const e = ent[dKey(pixelsYear, m, d)];
+            if (e && e.rating > 0) { vals.push(e.rating); curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+            else { curStreak = 0; }
+            if (e && e.status === 'normal') norm++;
+            if (e && e.status === 'hazy') hazy++;
+          }
+        }
+        const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2) : '—';
+        const peak = vals.filter(v => v >= 9).length;
+        if ($('pxStats')) {
+          $('pxStats').innerHTML = `
+            <div class="kpi-box"><div class="kpi-val">${avg}</div><div class="kpi-lbl">${pixelsYear} Year Avg</div></div>
+            <div class="kpi-box"><div class="kpi-val">${vals.length}</div><div class="kpi-lbl">Days Rated</div></div>
+            <div class="kpi-box"><div class="kpi-val">${peak}</div><div class="kpi-lbl">Peak 9+ Days</div></div>
+            <div class="kpi-box"><div class="kpi-val">${bestStreak}d</div><div class="kpi-lbl">Longest Streak</div></div>
+            ${pixelsYear === 2026 ? `<div class="kpi-box"><div class="kpi-val">☀️${norm} ☁️${hazy}</div><div class="kpi-lbl">Normal / Hazy</div></div>` : ''}`;
+        }
+
+        if ($('pxGridWrap')) {
+          let html = '<div class="px-grid"><div></div>' + M_SHORT.map(m => `<div class="cal-dow">${m}</div>`).join('');
+          for (let d = 1; d <= 31; d++) {
+            html += `<div class="mono dim" style="font-size:0.68rem; display:flex; align-items:center;">${d}</div>`;
+            for (let m = 0; m < 12; m++) {
+              if (d > daysInMonth(pixelsYear, m)) { html += '<div class="px-cell inv"></div>'; continue; }
+              const k = dKey(pixelsYear, m, d), e = ent[k] || {}, rm = ratingMeta(e.rating);
+              const style = e.rating > 0 ? `background:${rm.bg}; color:${rm.fg}; border-color:transparent;` : '';
+              const lbl = e.rating > 0 ? Math.round(e.rating) : (e.status === 'normal' ? '☀' : e.status === 'hazy' ? '☁' : '');
+              // Always opens Day Modal directly (never leaks 2026 Quick-Paint brush!)
+              html += `<button class="px-cell" style="${style}" title="${M_SHORT[m]} ${d}, ${pixelsYear}" data-action="openDayModal" data-year="${pixelsYear}" data-key="${k}">${lbl}</button>`;
+            }
+          }
+          html += '</div>';
+          $('pxGridWrap').innerHTML = html;
+        }
+      }
+
+      function renderSoundtrackAndVault() {
+        if ($('stChampBanner')) {
+          $('stChampBanner').innerHTML = `
+            <div class="hero-badge">🏆 2026 SOUNDTRACK CHAMPION</div>
+            <h3 class="font-serif" style="font-size:1.35rem;">Que Sera Sera [on "Harmony" ver.] — Mrs. GREEN APPLE (3 Months: Jul, Sep, Nov)</h3>
+            <p class="soft" style="font-size:0.82rem; margin-top:4px;">Every 2026 month has its own song-matched color world and verified YouTube video link.</p>`;
+        }
+        if ($('stGrid')) {
+          $('stGrid').innerHTML = THEMES_2026.map((t, i) => `
+            <div class="st-card" style="border-top:4px solid ${t.accent};">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong class="font-disp">${MONTHS[i]} 2026</strong>
+                <span class="chip" style="padding:2px 8px; font-size:0.68rem;">${esc(t.tag)}</span>
+              </div>
+              <div style="font-size:0.9rem; font-weight:800;">🎵 ${esc(t.song)}</div>
+              <div class="soft" style="font-size:0.78rem;">${esc(t.artist)} • <em>${esc(t.name)}</em></div>
+              <div style="display:flex; gap:7px; margin-top:auto; padding-top:6px;">
+                <a class="btn-yt" href="${t.yt}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+                <button class="btn" data-action="jump2026Month" data-month="${i}" style="padding:5px 10px; font-size:0.74rem;">Open Month</button>
+              </div>
+            </div>`).join('');
+        }
+        const dt = $('vaultDiaryTa');
+        if (dt && document.activeElement !== dt) dt.value = state.vault2026.diary || '';
+        document.querySelectorAll('[data-city]').forEach(ta => {
+          if (document.activeElement !== ta) ta.value = state.vault2026.cities[ta.dataset.city] || '';
+        });
+        if ($('hlList')) {
+          $('hlList').innerHTML = state.vault2026.highlights.map((h, i) => `
+            <div class="list-item"><span>✨ ${esc(h)}</span><button class="btn btn-danger" data-action="delHighlight" data-idx="${i}" style="padding:4px 8px; font-size:0.72rem;">✕</button></div>`).join('');
+        }
+      }
+
+      // =====================================================================
+      // DAY RATER MODAL (100% BUG-FREE SAVING FOR TRIPS, 2026 & 2027)
+      // =====================================================================
+      function syncModalUI() {
+        const badge = $('mRatingBadge'), sl = $('mSlider');
+        if (badge) {
+          if (edRating > 0) {
+            const rm = ratingMeta(edRating);
+            badge.textContent = `${edRating.toFixed(1)} / 10 (${rm.tier})`;
+          } else {
+            badge.textContent = edStatus === 'normal' ? '☀️ Normal Day' : edStatus === 'hazy' ? '☁️ Hazy Memory' : 'Tap a score or slide';
+          }
+        }
+        if (sl && edRating > 0) sl.value = String(edRating);
+        if ($('mNumGrid')) {
+          $('mNumGrid').innerHTML = [1,2,3,4,5,6,7,8,9,10].map(n =>
+            `<button class="num-btn${Math.round(edRating)===n && edRating>0 ? ' active' : ''}" data-action="pickNum" data-n="${n}">${n}</button>`).join('');
+        }
+        if ($('mBtnNormal')) $('mBtnNormal').classList.toggle('btn-accent', edStatus === 'normal');
+        if ($('mBtnHazy')) $('mBtnHazy').classList.toggle('btn-accent', edStatus === 'hazy');
+        if ($('mMoodChips')) {
+          $('mMoodChips').innerHTML = MOODS.map(m => `<button class="chip${edMood===m?' selected':''}" data-action="pickMood" data-m="${esc(m)}">${m}</button>`).join('');
+        }
+        if ($('lblFam')) $('lblFam').textContent = $('mFacFam').value;
+        if ($('lblStem')) $('lblStem').textContent = $('mFacStem').value;
+        if ($('lblEgy')) $('lblEgy').textContent = $('mFacEgy').value;
+      }
+
+      function openDayModal(y, k) {
+        if (demoMode) { toast('Exit Demo Mode first to save your own ratings!'); return; }
+        edYear = y; edKey = k;
+        const e = (state.entries[y] && state.entries[y][k]) ? state.entries[y][k] : {};
+        edRating = e.rating || 0;
+        edStatus = e.status || '';
+        edMood = e.mood || '';
+
+        const [yr, mo, dy] = k.split('-').map(Number);
+        const dt = new Date(yr, mo - 1, dy), td = tripDayNum(yr, mo - 1, dy);
+        $('mDateSub').textContent = `${DOW[dt.getDay()].toUpperCase()} • ${k}` + (td ? ` • 🇯🇵🇵🇭 TRIP DAY ${td}` : '');
+        $('mDateTitle').textContent = `${MONTHS[mo - 1]} ${dy}, ${yr}`;
+        $('m2026StatusRow').style.display = y === 2026 ? 'flex' : 'none';
+        $('mSlider').value = edRating > 0 ? String(edRating) : '8';
+        $('mFacFam').value = String(e.fam || 0);
+        $('mFacStem').value = String(e.stem || 0);
+        $('mFacEgy').value = String(e.egy || 0);
+        $('mSongInp').value = e.song || '';
+        $('mFamInp').value = e.family || '';
+        $('mNoteInp').value = e.note || '';
+        $('mQuickSongs').innerHTML = QUICK_SONGS.map(s => `<button class="chip" data-action="pickSong" data-s="${esc(s)}" style="font-size:0.68rem;">${esc(s)}</button>`).join('');
+
+        syncModalUI();
+        $('dayModal').classList.add('open');
+      }
+
+      function openSmallModal(title, bodyHtml, onSave) {
+        $('smTitle').textContent = title;
+        $('smBody').innerHTML = bodyHtml;
+        smSaveCb = onSave;
+        $('smallModal').classList.add('open');
+      }
+
+      function renderAll() {
+        syncTheme();
+        renderMonthPills(2027); renderHero(2027); renderDeck2027(); renderCalendarGrid(2027);
+        renderMonthPills(2026); renderHero(2026); renderBrushBar2026(); renderCalendarGrid(2026);
+        renderTripHub();
+        renderGoals();
+        renderMathLab();
+        renderPixels();
+        renderSoundtrackAndVault();
+      }
+
+      // =====================================================================
+      // UNIFIED EVENT DELEGATION (ZERO INLINE HANDLERS)
+      // =====================================================================
+      document.addEventListener('click', e => {
+        const el = e.target.closest('[data-action]');
+        if (!el) {
+          if (e.target === $('dayModal')) $('dayModal').classList.remove('open');
+          if (e.target === $('smallModal')) $('smallModal').classList.remove('open');
+          if (!e.target.closest('.card, button, input, textarea, select, a')) spawnBurst(e.clientX, e.clientY, false);
+          return;
+        }
+        const act = el.dataset.action;
+
+        if (act === 'nav') {
+          activeTab = el.dataset.tab;
+          document.querySelectorAll('#mainNav .nav-pill').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+          document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + activeTab));
+          renderAll();
+        } else if (act === 'cycleMode') {
+          const order = ['vibrant', 'neon', 'aosora'];
+          state.mode = order[(order.indexOf(state.mode) + 1) % 3];
+          saveState(); syncTheme();
+        } else if (act === 'toggleFx') {
+          state.fx = !state.fx; saveState(); syncTheme();
+        } else if (act === 'toggleDemo') {
+          demoMode = !demoMode; renderAll();
+          toast(demoMode ? '🧪 Demo Data ON — explore all charts!' : 'Returned to your real saved data ✨');
+        } else if (act === 'setMonth') {
+          const y = Number(el.dataset.year), m = Number(el.dataset.month);
+          if (y === 2027) m2027 = m; else m2026 = m;
+          renderAll();
+        } else if (act === 'stepMonth') {
+          const y = Number(el.dataset.year), dir = Number(el.dataset.dir);
+          if (y === 2027) m2027 = (m2027 + dir + 12) % 12; else m2026 = (m2026 + dir + 12) % 12;
+          renderAll();
+        } else if (act === 'jumpJune2027') {
+          m2027 = 5; renderAll(); triggerToy();
+        } else if (act === 'triggerToy') {
+          triggerToy();
+        } else if (act === 'toggleDeck') {
+          state.deckOpen = !state.deckOpen; saveState(); renderDeck2027();
+        } else if (act === 'nextSpark') {
+          sparkIdx++; renderDeck2027();
+        } else if (act === 'setCalFilter') {
+          cal2027Filter = el.dataset.f; renderDeck2027(); renderCalendarGrid(2027);
+        } else if (act === 'rateNext2027') {
+          const ent = state.entries[2027] || {}, dim = daysInMonth(2027, m2027);
+          let target = dKey(2027, m2027, 1);
+          for (let d = 1; d <= dim; d++) { const k = dKey(2027, m2027, d); if (!ent[k] || !ent[k].rating) { target = k; break; } }
+          openDayModal(2027, target);
+        } else if (act === 'revisitDay') {
+          const keys = Object.keys(state.entries[2027] || {}).filter(k => state.entries[2027][k]?.rating > 0);
+          if (!keys.length) { toast('Rate a few 2027 days first!'); return; }
+          openDayModal(2027, keys[Math.floor(Math.random() * keys.length)]);
+        } else if (act === 'addQuest') {
+          const inp = $('questInp2027'); if (!inp || !inp.value.trim()) return;
+          getM2027Data(m2027).quests.push({ id: Date.now(), text: inp.value.trim(), done: false });
+          saveState(); renderDeck2027(); toast('Quest added 🎯');
+        } else if (act === 'toggleQuest') {
+          const id = Number(el.dataset.id), q = getM2027Data(m2027).quests.find(x => x.id === id);
+          if (q) { q.done = !q.done; saveState(); renderDeck2027(); if (q.done) spawnBurst(e.clientX, e.clientY, true); }
+        } else if (act === 'delQuest') {
+          const id = Number(el.dataset.id), md = getM2027Data(m2027);
+          md.quests = md.quests.filter(x => x.id !== id); saveState(); renderDeck2027();
+        } else if (act === 'editAnthem') {
+          const m = Number(el.dataset.month), cur = state.anthems2027[m] || THEMES_2027[m].anthem;
+          openSmallModal(`🎵 Edit ${MONTHS[m]} 2027 Anthem`,
+            `<input id="smAnthem" class="inp" value="${esc(cur)}" placeholder="Song Title — Artist" />`, () => {
+              const v = $('smAnthem').value.trim();
+              if (v) state.anthems2027[m] = v; else delete state.anthems2027[m];
+              saveState(); renderHero(2027); toast('Monthly anthem updated 🎵');
+            });
+        } else if (act === 'setBrush') {
+          brush2026 = el.dataset.b; renderBrushBar2026();
+        } else if (act === 'dayClick') {
+          const y = Number(el.dataset.year), k = el.dataset.key;
+          if (y === 2026 && brush2026 !== 'inspect') {
+            if (demoMode) { toast('Exit Demo Mode first to paint 2026!'); return; }
+            if (brush2026 === 'erase') delete state.entries[2026][k];
+            else if (brush2026 === 'normal' || brush2026 === 'hazy') state.entries[2026][k] = Object.assign({}, state.entries[2026][k], { rating: 0, status: brush2026 });
+            else {
+              const r = Number(brush2026);
+              state.entries[2026][k] = Object.assign({}, state.entries[2026][k], { rating: r, status: '' });
+              if (r >= 9) spawnBurst(e.clientX, e.clientY, true);
+            }
+            saveState(); renderAll();
+          } else {
+            openDayModal(y, k);
+          }
+        } else if (act === 'openDayModal') {
+          openDayModal(Number(el.dataset.year), el.dataset.key);
+        } else if (act === 'pickNum') {
+          edRating = Number(el.dataset.n); edStatus = ''; syncModalUI();
+        } else if (act === 'setModalStatus') {
+          edStatus = edStatus === el.dataset.st ? '' : el.dataset.st;
+          if (edStatus) edRating = 0;
+          syncModalUI();
+        } else if (act === 'pickMood') {
+          edMood = edMood === el.dataset.m ? '' : el.dataset.m; syncModalUI();
+        } else if (act === 'pickSong') {
+          $('mSongInp').value = el.dataset.s;
+        } else if (act === 'closeDayModal') {
+          $('dayModal').classList.remove('open');
+        } else if (act === 'clearDayModal') {
+          if (state.entries[edYear]) delete state.entries[edYear][edKey];
+          saveState(); $('dayModal').classList.remove('open'); renderAll(); toast('Day cleared');
+        } else if (act === 'saveDayModal') {
+          const entry = {
+            rating: edRating, status: edStatus, mood: edMood,
+            fam: Number($('mFacFam').value) || 0, stem: Number($('mFacStem').value) || 0, egy: Number($('mFacEgy').value) || 0,
+            song: $('mSongInp').value.trim(), family: $('mFamInp').value.trim(), note: $('mNoteInp').value.trim()
+          };
+          const hasAny = entry.rating > 0 || entry.status || entry.mood || entry.fam || entry.stem || entry.egy || entry.song || entry.family || entry.note;
+          if (hasAny) state.entries[edYear][edKey] = entry;
+          else delete state.entries[edYear][edKey];
+          saveState(); $('dayModal').classList.remove('open'); renderAll();
+          if (entry.rating >= 9) spawnBurst(window.innerWidth / 2, window.innerHeight / 2, true);
+          toast(entry.rating > 0 ? `Saved ${entry.rating.toFixed(1)}/10 ✨` : 'Day saved ✨');
+        } else if (act === 'setTripYear') {
+          tripYear = Number(el.dataset.year); renderAll();
+        } else if (act === 'editStop') {
+          const i = Number(el.dataset.idx), arr = tripYear === 2027 ? state.trip2027.stops : state.trip2026Stops, s = arr[i];
+          openSmallModal(`✏️ Edit Stop: ${s.title}`,
+            `<input id="smStTitle" class="inp" value="${esc(s.title)}" placeholder="City / Stop"/>
+             <input id="smStDates" class="inp" value="${esc(s.dates)}" placeholder="Dates"/>
+             <input id="smStNote" class="inp" value="${esc(s.note)}" placeholder="Notes"/>`, () => {
+              s.title = $('smStTitle').value.trim() || s.title;
+              s.dates = $('smStDates').value.trim() || s.dates;
+              s.note = $('smStNote').value.trim();
+              saveState(); renderTripHub(); toast('Trip stop updated ✈️');
+            });
+        } else if (act === 'addBucket') {
+          const inp = $('bucketInput'); if (!inp || !inp.value.trim()) return;
+          state.trip2027.bucket.unshift({ id: Date.now(), text: inp.value.trim(), done: false });
+          inp.value = ''; saveState(); renderTripHub(); toast('Added to bucket list 🎒');
+        } else if (act === 'toggleBucket') {
+          const b = state.trip2027.bucket.find(x => x.id === Number(el.dataset.id));
+          if (b) { b.done = !b.done; saveState(); renderTripHub(); if (b.done) spawnBurst(e.clientX, e.clientY, true); }
+        } else if (act === 'delBucket') {
+          state.trip2027.bucket = state.trip2027.bucket.filter(x => x.id !== Number(el.dataset.id));
+          saveState(); renderTripHub();
+        } else if (act === 'setGoalsSub') {
+          goalsSub = el.dataset.sub; syncTheme(); renderGoals();
+          if (goalsSub === '2026' && state.goal2026.done) triggerGrandCelebration();
+        } else if (act === 'jumpGoal2026') {
+          activeTab = 'goals'; goalsSub = '2026';
+          document.querySelectorAll('#mainNav .nav-pill').forEach(b => b.classList.toggle('active', b.dataset.tab === 'goals'));
+          document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-goals'));
+          renderAll(); triggerGrandCelebration();
+        } else if (act === 'setGoalCat') {
+          goalsCatFilter = el.dataset.cat; renderGoals();
+        } else if (act === 'setGoalScope') {
+          goalsScopeFilter = el.dataset.scope; renderGoals();
+        } else if (act === 'addGoal2027') {
+          const inp = $('goalInput2027'); if (!inp || !inp.value.trim()) { toast('Type a goal first!'); return; }
+          state.goals2027.unshift({ id: Date.now(), text: inp.value.trim(), cat: $('goalCatSel').value, month: $('goalMonthSel').value, done: false });
+          inp.value = ''; saveState(); renderGoals(); spawnBurst(e.clientX, e.clientY, false); toast('Goal added 🎯');
+        } else if (act === 'toggleGoal2027') {
+          const g = state.goals2027.find(x => x.id === Number(el.dataset.id));
+          if (g) { g.done = !g.done; saveState(); renderGoals(); if (g.done) { spawnBurst(e.clientX, e.clientY, true); toast('Goal achieved! 🏆'); } }
+        } else if (act === 'delGoal2027') {
+          state.goals2027 = state.goals2027.filter(x => x.id !== Number(el.dataset.id)); saveState(); renderGoals();
+        } else if (act === 'editGoal2027') {
+          const g = state.goals2027.find(x => x.id === Number(el.dataset.id)); if (!g) return;
+          const mOpts = `<option value="year"${g.month==='year'?' selected':''}>🌟 Full Year 2027</option>` + MONTHS.map((mn, i) => `<option value="${i}"${String(g.month)===String(i)?' selected':''}>${mn} 2027</option>`).join('');
+          const cOpts = Object.keys(GOAL_CATS).map(k => `<option value="${k}"${g.cat===k?' selected':''}>${GOAL_CATS[k].label}</option>`).join('');
+          openSmallModal('✏️ Edit 2027 Goal', `<input id="smGTxt" class="inp" value="${esc(g.text)}"/><select id="smGCat" class="sel">${cOpts}</select><select id="smGMo" class="sel">${mOpts}</select>`, () => {
+            if ($('smGTxt').value.trim()) g.text = $('smGTxt').value.trim();
+            g.cat = $('smGCat').value; g.month = $('smGMo').value;
+            saveState(); renderGoals(); toast('Goal updated ✨');
+          });
+        } else if (act === 'openBulkGoals') {
+          const mOpts = '<option value="year">🌟 Full Year 2027</option>' + MONTHS.map((mn, i) => `<option value="${i}">${mn} 2027</option>`).join('');
+          const cOpts = Object.keys(GOAL_CATS).map(k => `<option value="${k}">${GOAL_CATS[k].label}</option>`).join('');
+          openSmallModal('📋 Bulk Paste High School Goals',
+            `<p class="soft" style="font-size:0.78rem;">Paste your goals (one per line) straight from your other chat:</p>
+             <textarea id="smBulk" class="ta" style="min-height:130px;" placeholder="- Straight As in STEM\n- Build a robotics project\n- Stay healthy & happy"></textarea>
+             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"><select id="smBCat" class="sel">${cOpts}</select><select id="smBMo" class="sel">${mOpts}</select></div>`, () => {
+              const lines = $('smBulk').value.split(/\r?\n/).map(s => s.replace(/^\s*([-*•✓☐☑]+|\d+[.)])\s*/, '').trim()).filter(Boolean);
+              if (!lines.length) { toast('Paste at least one line!'); return; }
+              const now = Date.now(), cat = $('smBCat').value, month = $('smBMo').value;
+              lines.forEach((line, i) => state.goals2027.unshift({ id: now + i, text: line, cat, month, done: false }));
+              saveState(); renderGoals(); spawnBurst(window.innerWidth / 2, window.innerHeight / 2, true);
+              toast(`Imported ${lines.length} goal${lines.length===1?'':'s'}! 🎯`);
+            });
+        } else if (act === 'toggleGoal2026') {
+          state.goal2026.done = !state.goal2026.done; saveState(); renderAll();
+          if (state.goal2026.done) { triggerGrandCelebration(); toast('👑 2026 GOAL ACHIEVED: TO BE HAPPY ✓'); }
+        } else if (act === 'celebrate2026') {
+          triggerGrandCelebration(); toast('🎆 Here’s to 2026 — Best Year Yet! ✨');
+        } else if (act === 'setMathYear') {
+          mathYear = Number(el.dataset.year); renderAll();
+        } else if (act === 'setPixelsYear') {
+          pixelsYear = Number(el.dataset.year); renderAll();
+        } else if (act === 'setArchSub') {
+          archSub = el.dataset.sub;
+          ['cal','soundtrack','vault','goal2026'].forEach(s => { const p = $('archPanel-' + s); if (p) p.style.display = s === archSub ? 'block' : 'none'; });
+          ['archBtnCal','archBtnSoundtrack','archBtnVault','archBtnGoal2026'].forEach((id, i) => {
+            const b = $(id); if (b) b.classList.toggle('active', ['cal','soundtrack','vault','goal2026'][i] === archSub);
+          });
+          syncTheme(); if (archSub === 'goal2026') renderGoals();
+        } else if (act === 'jump2026Month') {
+          m2026 = Number(el.dataset.month); archSub = 'cal';
+          ['cal','soundtrack','vault','goal2026'].forEach(s => { const p = $('archPanel-' + s); if (p) p.style.display = s === 'cal' ? 'block' : 'none'; });
+          $('archBtnCal').classList.add('active'); $('archBtnSoundtrack').classList.remove('active');
+          $('archBtnVault').classList.remove('active'); $('archBtnGoal2026').classList.remove('active');
+          renderAll();
+        } else if (act === 'addHighlight') {
+          const inp = $('hlInput'); if (!inp || !inp.value.trim()) return;
+          state.vault2026.highlights.unshift(inp.value.trim()); inp.value = ''; saveState(); renderSoundtrackAndVault();
+        } else if (act === 'delHighlight') {
+          state.vault2026.highlights.splice(Number(el.dataset.idx), 1); saveState(); renderSoundtrackAndVault();
+        } else if (act === 'closeSmallModal') {
+          $('smallModal').classList.remove('open');
+        } else if (act === 'saveSmallModal') {
+          if (smSaveCb) smSaveCb(); $('smallModal').classList.remove('open');
+        } else if (act === 'exportJson') {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'aosora-2026-2027-backup.json'; a.click();
+          toast('Backup exported ⬇');
+        } else if (act === 'importJson') {
+          $('importFile').click();
+        }
+      });
+
+      // Live Input Listeners (Rating Slider fix: activates immediately on pointerdown/input/change!)
+      const handleSlider = () => { edRating = parseFloat($('mSlider').value) || 8; edStatus = ''; syncModalUI(); };
+      $('mSlider').addEventListener('pointerdown', handleSlider);
+      $('mSlider').addEventListener('input', handleSlider);
+      $('mSlider').addEventListener('change', handleSlider);
+
+      document.addEventListener('input', e => {
+        const t = e.target;
+        if (t.id === 'mFacFam' || t.id === 'mFacStem' || t.id === 'mFacEgy') syncModalUI();
+        else if (t.id === 'targetSlider2027') {
+          const v = parseFloat(t.value) || 8.5, md = getM2027Data(m2027), st = monthStats(2027, m2027);
+          md.target = v; saveState();
+          const pct = st.avg ? Math.min(100, Math.round((st.avg / v) * 100)) : 0;
+          if ($('targetValLbl')) $('targetValLbl').textContent = v.toFixed(1);
+          if ($('targetPctLbl')) $('targetPctLbl').textContent = st.avg ? `${st.avg.toFixed(2)} / ${v.toFixed(1)} (${pct}%)` : 'Start rating!';
+          if ($('targetBarFill')) $('targetBarFill').style.width = pct + '%';
+        } else if (t.id === 'mantraInp2027') { getM2027Data(m2027).mantra = t.value; saveState(); }
+        else if (t.id === 'vaultDiaryTa') { state.vault2026.diary = t.value; saveState(); }
+        else if (t.dataset && t.dataset.city) { state.vault2026.cities[t.dataset.city] = t.value; saveState(); }
+        else if (t.dataset && t.dataset.goal2026Note) {
+          state.goal2026.note = t.value; saveState();
+          document.querySelectorAll('[data-goal2026-note]').forEach(el => { if (el !== t) el.value = t.value; });
+        }
+      });
+
+      $('importFile').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { state = hydrateState(JSON.parse(r.result)); saveState(); renderAll(); toast('Backup restored ✨'); }
+          catch (err) { toast('Invalid JSON backup file'); }
+        };
+        r.readAsText(f); e.target.value = '';
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { $('dayModal').classList.remove('open'); $('smallModal').classList.remove('open'); }
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+          const map = { goalInput2027:'addGoal2027', questInp2027:'addQuest', bucketInput:'addBucket', hlInput:'addHighlight' };
+          if (map[e.target.id]) { const b = document.querySelector(`[data-action="${map[e.target.id]}"]`); if (b) b.click(); }
+        }
+      });
+
+      window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+      window.addEventListener('resize', initParticles);
+      window.addEventListener('load', () => { initParticles(); renderAll(); animLoop(); });
+    })();
+  </script>
+</body>
+</html>
